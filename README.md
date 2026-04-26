@@ -90,22 +90,7 @@ kubectl run loadgen --image=alpine/curl -it --rm --restart=Never -- sh -c 'while
 - Scaler status: `GET /api/status` (port 8081)
 - Demo app metrics: `GET /api/metrics` (port 8080)
 
-## Project Demo (For Presentation)
 
-### Live Demo Flow (2-3 minutes)
-
-1. Show dashboard with low/idle traffic.
-2. Start synthetic load and point out:
-   - Current RPS rising
-   - Predicted RPS tracking ahead/alongside
-   - Scale signal and recommended replicas
-3. Show autoscaling reaction:
-   - Deployment replica count changes in terminal
-   - Recent Scale Events table updates
-4. Stop load and highlight stabilization:
-   - RPS falls
-   - Prediction follows
-   - Scale-down behavior appears
 
 ### Recommended Demo Terminals
 
@@ -139,18 +124,22 @@ Terminal E (load generator):
 kubectl run loadgen --image=alpine/curl -it --rm --restart=Never -- sh -c 'while true; do i=0; while [ $i -lt 300 ]; do curl -s http://demo-app-service.default.svc.cluster.local:8080/ >/dev/null; i=$((i+1)); done; sleep 0.05; done'
 ```
 
-### Viva Talking Points
 
-- "This is predictive autoscaling, not purely reactive threshold-based scaling."
-- "We use adaptive exponential smoothing to tune forecast sensitivity as traffic changes."
-- "Dashboard reports both operational metrics and model-quality metrics (MAE, RMSE, MAPE, Bias)."
-- "Recent scale-event timeline improves explainability of autoscaling decisions."
-
-### Suggested Screenshots for README
+### Screenshots 
 
 - Dashboard under low load
+  <img width="1718" height="978" alt="Screenshot 2026-04-26 201157" src="https://github.com/user-attachments/assets/c3b33c32-5c48-4cc9-988e-ba3fa0f38940" />
+
 - Dashboard under high load
+  <img width="1641" height="970" alt="Screenshot 2026-04-26 201354" src="https://github.com/user-attachments/assets/2f092106-c5b0-4e95-97c9-1dd9f6f0ccb1" />
+  <img width="1611" height="972" alt="Screenshot 2026-04-26 201455" src="https://github.com/user-attachments/assets/c82309f2-339e-4a9f-a90b-ef7cc91764d7" />
+
 - Terminal output showing replica change events
+  <img width="1239" height="927" alt="Screenshot 2026-04-26 202312" src="https://github.com/user-attachments/assets/ec80338d-1a02-4fc1-bff3-81883f7e169e" />
+  <img width="880" height="323" alt="Screenshot 2026-04-26 202218" src="https://github.com/user-attachments/assets/26de3a1c-bb60-4787-9c4a-fca5543ecd94" />
+
+- Accuracy Table
+  <img width="1512" height="263" alt="Screenshot 2026-04-26 201545" src="https://github.com/user-attachments/assets/0eb74875-d975-4aa8-980e-c09cdb83f5a5" />
 
 ## Notes
 
