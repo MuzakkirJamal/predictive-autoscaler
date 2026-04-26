@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: predictive-scaler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scaler
+  template:
+    metadata:
+      labels:
+        app: scaler
+    spec:
+      serviceAccountName: scaler-sa
+      containers:
+      - name: scaler
+        image: scaler:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: DEMO_APP_URL
+          value: "http://demo-app-service.default.svc.cluster.local:8080"
