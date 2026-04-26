@@ -90,6 +90,68 @@ kubectl run loadgen --image=alpine/curl -it --rm --restart=Never -- sh -c 'while
 - Scaler status: `GET /api/status` (port 8081)
 - Demo app metrics: `GET /api/metrics` (port 8080)
 
+## Project Demo (For Presentation)
+
+### Live Demo Flow (2-3 minutes)
+
+1. Show dashboard with low/idle traffic.
+2. Start synthetic load and point out:
+   - Current RPS rising
+   - Predicted RPS tracking ahead/alongside
+   - Scale signal and recommended replicas
+3. Show autoscaling reaction:
+   - Deployment replica count changes in terminal
+   - Recent Scale Events table updates
+4. Stop load and highlight stabilization:
+   - RPS falls
+   - Prediction follows
+   - Scale-down behavior appears
+
+### Recommended Demo Terminals
+
+Terminal A (dashboard):
+
+```powershell
+kubectl port-forward -n default deployment/dashboard 3000:80
+```
+
+Terminal B (scaler API):
+
+```powershell
+kubectl port-forward -n default svc/predictive-scaler 8081:8081
+```
+
+Terminal C (scaler logs):
+
+```powershell
+kubectl logs -n default -l app=scaler -f
+```
+
+Terminal D (replica watch):
+
+```powershell
+kubectl get deploy demo-app -n default -w
+```
+
+Terminal E (load generator):
+
+```powershell
+kubectl run loadgen --image=alpine/curl -it --rm --restart=Never -- sh -c 'while true; do i=0; while [ $i -lt 300 ]; do curl -s http://demo-app-service.default.svc.cluster.local:8080/ >/dev/null; i=$((i+1)); done; sleep 0.05; done'
+```
+
+### Viva Talking Points
+
+- "This is predictive autoscaling, not purely reactive threshold-based scaling."
+- "We use adaptive exponential smoothing to tune forecast sensitivity as traffic changes."
+- "Dashboard reports both operational metrics and model-quality metrics (MAE, RMSE, MAPE, Bias)."
+- "Recent scale-event timeline improves explainability of autoscaling decisions."
+
+### Suggested Screenshots for README
+
+- Dashboard under low load
+- Dashboard under high load
+- Terminal output showing replica change events
+
 ## Notes
 
 - Default scaler decision target is 10 RPS per replica with limits 1..10.
@@ -98,4 +160,4 @@ kubectl run loadgen --image=alpine/curl -it --rm --restart=Never -- sh -c 'while
 
 ## License
 
-MIT (or your preferred license).
+MIT License (see `LICENSE`).
