@@ -3,35 +3,50 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
 	"os/signal"
 	"time"
 
+	"github.com/MuzakkirJamal/predictive-autoscaler/internal/config"
 	"github.com/MuzakkirJamal/predictive-autoscaler/internal/collector"
+	"github.com/MuzakkirJamal/predictive-autoscaler/internal/experiment"
 	"github.com/MuzakkirJamal/predictive-autoscaler/internal/predictor"
 	"github.com/MuzakkirJamal/predictive-autoscaler/internal/scaler"
+	"github.com/MuzakkirJamal/predictive-autoscaler/pkg/models"
 )
 
 func main() {
-	// Create collector
-	coll, err := collector.NewCollector(5 * time.Second)
+	cfg := config.LoadScaler()
+
+	coll, err := collector.NewCollector(cfg.CollectionInterval, cfg.HistorySize, cfg.Namespace, "app=demo-app")
 	if err != nil {
 		log.Fatalf("Failed to create collector: %v", err)
 	}
 
-	// Scaling executor
-	exec, err := scaler.NewScalingExecutor("demo-app", "default", 1, 10)
+	exec, err := scaler.NewScalingExecutor(cfg.DeploymentName, cfg.Namespace, cfg.MinReplicas, cfg.MaxReplicas)
 	if err != nil {
 		log.Printf("Warning: scaling executor not available: %v", err)
 		exec = nil
+	} else {
+		exec.SetCooldown(cfg.ScaleCooldown)
 	}
 
-	// Create decision engine and predictor
-	decisionEngine := scaler.NewDecisionEngine(10.0, 1, 10)
-	// Adaptive alpha reduces error under changing traffic patterns.
-	predictorEngine := predictor.NewAdaptiveExponentialPredictor(0.15, 0.8, 0.05, 40)
+	var decisionEngine *scaler.DecisionEngine
+	if cfg.HybridMode {
+		decisionEngine = scaler.NewHybridDecisionEngine(cfg.TargetRPS, cfg.MinReplicas, cfg.MaxReplicas, cfg.HybridFeedbackWeight)
+		log.Printf("Hybrid predictive-reactive controller enabled (feedback weight=%.2f)", cfg.HybridFeedbackWeight)
+	} else {
+		decisionEngine = scaler.NewDecisionEngine(cfg.TargetRPS, cfg.MinReplicas, cfg.MaxReplicas)
+	}
+
+	predictorEngine := predictor.NewFromConfig(cfg.PredictorMode, cfg.WindowSize)
+	recorder := experiment.NewRecorder(cfg.ExperimentLogPath, cfg.CostPerReplicaHour, cfg.PredictorMode)
+
+	log.Printf("Scaler config: predictor=%s window=%d horizon=%ds interval=%v target_rps=%.1f",
+		cfg.PredictorMode, cfg.WindowSize, cfg.PredictionHorizon, cfg.ScalingInterval, cfg.TargetRPS)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	sigChan := make(chan os.Signal, 1)
@@ -44,10 +59,8 @@ func main() {
 
 	go coll.Start(ctx)
 
-	// Start API server for dashboard
 	go func() {
 		http.HandleFunc("/api/status", func(w http.ResponseWriter, r *http.Request) {
-			// Allow local dashboard previews (different localhost port) to call this API.
 			w.Header().Set("Access-Control-Allow-Origin", "*")
 			w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
@@ -59,26 +72,41 @@ func main() {
 			metrics := coll.GetLatestMetrics()
 			history := coll.GetHistory()
 			currentRPS := 0.0
+			var m models.MetricPoint
 			if len(metrics) > 0 {
-				currentRPS = metrics[0].RPS
+				m = metrics[0]
+				currentRPS = m.RPS
 			}
-			predictedRPS := predictorEngine.PredictNext(history)
+			predictedRPS := predictor.PredictHorizon(predictorEngine, history, cfg.PredictionHorizon)
 
 			var currentReplicas int32 = 0
 			if exec != nil {
 				currentReplicas, _ = exec.GetCurrentReplicas(r.Context())
 			}
 
+			forecastMetrics := predictor.CompareAll(history, 5)
+			cost := recorder.CostSummary()
+
 			resp := map[string]interface{}{
-				"current_rps":   currentRPS,
-				"predicted_rps": predictedRPS,
-				"replicas":      currentReplicas,
-				"history":       history,
+				"current_rps":        currentRPS,
+				"predicted_rps":      predictedRPS,
+				"replicas":           currentReplicas,
+				"history":            history,
+				"predictor_mode":     cfg.PredictorMode,
+				"prediction_horizon": cfg.PredictionHorizon,
+				"window_size":        cfg.WindowSize,
+				"throughput":         m.Throughput,
+				"success_rate":       m.SuccessRate,
+				"error_percent":      m.ErrorPercent,
+				"latency_p95":        m.LatencyP95,
+				"latency_p99":        m.LatencyP99,
+				"forecast_metrics":   forecastMetrics,
+				"cost_summary":       cost,
+				"scale_events":       recorder.RecentScaleEvents(20),
+				"scale_event_count":  recorder.ScaleEventCount(),
 			}
 			w.Header().Set("Content-Type", "application/json")
-			if err := json.NewEncoder(w).Encode(resp); err != nil {
-				log.Printf("Failed to encode status response: %v", err)
-			}
+			json.NewEncoder(w).Encode(resp)
 		})
 		log.Println("API server listening on :8081")
 		if err := http.ListenAndServe(":8081", nil); err != nil {
@@ -86,7 +114,7 @@ func main() {
 		}
 	}()
 
-	ticker := time.NewTicker(10 * time.Second)
+	ticker := time.NewTicker(cfg.ScalingInterval)
 	defer ticker.Stop()
 	for {
 		select {
@@ -95,11 +123,27 @@ func main() {
 			if len(metrics) == 0 {
 				continue
 			}
+			m := metrics[0]
 			history := coll.GetHistory()
-			predictedRPS := predictorEngine.PredictNext(history)
-			currentRPS := metrics[0].RPS
-			log.Printf("Current RPS=%.1f, Predicted RPS=%.1f, P99=%.1fms",
-				currentRPS, predictedRPS, metrics[0].LatencyP99)
+			predictedRPS := predictor.PredictHorizon(predictorEngine, history, cfg.PredictionHorizon)
+			currentRPS := m.RPS
+
+			log.Printf("RPS=%.1f predicted=%.1f p95=%.1fms throughput=%.1f success=%.1f%% errors=%.2f%%",
+				currentRPS, predictedRPS, m.LatencyP95, m.Throughput, m.SuccessRate, m.ErrorPercent)
+
+			snap := models.ExperimentSnapshot{
+				Timestamp:         time.Now(),
+				CurrentRPS:        currentRPS,
+				PredictedRPS:      predictedRPS,
+				LatencyP95:        m.LatencyP95,
+				LatencyP99:        m.LatencyP99,
+				Throughput:        m.Throughput,
+				SuccessRate:       m.SuccessRate,
+				ErrorPercent:      m.ErrorPercent,
+				PredictorMode:     cfg.PredictorMode,
+				PredictionHorizon: cfg.PredictionHorizon,
+				WindowSize:        cfg.WindowSize,
+			}
 
 			if exec != nil {
 				currentReplicas, err := exec.GetCurrentReplicas(ctx)
@@ -107,14 +151,35 @@ func main() {
 					log.Printf("Failed to get replicas: %v", err)
 					continue
 				}
-				desired := decisionEngine.CalculateDesiredReplicasWithRPS(currentReplicas, predictedRPS)
+				snap.Replicas = currentReplicas
+
+				var desired int32
+				if cfg.HybridMode {
+					desired = decisionEngine.CalculateHybridReplicas(currentReplicas, currentRPS, predictedRPS)
+				} else {
+					desired = decisionEngine.CalculateDesiredReplicasWithRPS(currentReplicas, predictedRPS)
+				}
+
 				if desired != currentReplicas {
 					if err := exec.ScaleTo(ctx, desired); err != nil {
 						log.Printf("Scaling failed: %v", err)
+					} else {
+						recorder.RecordScaleEvent(models.ScaleEvent{
+							Timestamp:    time.Now(),
+							FromReplicas: currentReplicas,
+							ToReplicas:   desired,
+							Reason:       fmt.Sprintf("predictor=%s horizon=%d", cfg.PredictorMode, cfg.PredictionHorizon),
+							PredictedRPS: predictedRPS,
+							CurrentRPS:   currentRPS,
+						})
 					}
 				}
 			}
+			recorder.RecordSnapshot(snap)
 		case <-ctx.Done():
+			cost := recorder.CostSummary()
+			log.Printf("Final cost summary: method=%s replica_hours=%.2f cost=$%.4f scale_events=%d",
+				cost.Method, cost.ReplicaHours, cost.EstimatedCostUSD, cost.ScaleEvents)
 			return
 		}
 	}

@@ -7,11 +7,12 @@ import (
 	"math/rand"
 	"net/http"
 	"os"
+	"sort"
+	"sync"
 	"sync/atomic"
 	"time"
 )
 
-// Product represents a product in the catalog
 type Product struct {
 	ID    string  `json:"id"`
 	Name  string  `json:"name"`
@@ -19,7 +20,6 @@ type Product struct {
 	Stock int     `json:"stock"`
 }
 
-// Order represents a customer order
 type Order struct {
 	ID        string    `json:"id"`
 	ProductID string    `json:"product_id"`
@@ -28,9 +28,9 @@ type Order struct {
 	Timestamp time.Time `json:"timestamp"`
 }
 
-// Metrics tracks real-time performance
 type Metrics struct {
 	TotalRequests   uint64
+	SuccessCount    uint64
 	ActiveOrders    uint64
 	ErrorCount      uint64
 	AvgResponseTime uint64
@@ -46,6 +46,10 @@ var (
 	orders    = make([]Order, 0)
 	metrics   = &Metrics{}
 	startTime = time.Now()
+
+	latencyMu      sync.Mutex
+	latencySamples []uint64
+	maxLatencyBuf  = 1000
 )
 
 func main() {
@@ -54,13 +58,11 @@ func main() {
 		port = "8080"
 	}
 
-	// HTTP routes
 	http.HandleFunc("/", homeHandler)
 	http.HandleFunc("/api/products", productsHandler)
 	http.HandleFunc("/api/orders", ordersHandler)
 	http.HandleFunc("/api/metrics", metricsHandler)
 
-	// Background RPS calculator
 	go calculateRPS()
 
 	log.Printf("Demo app starting on port %s", port)
@@ -68,11 +70,14 @@ func main() {
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
+	start := time.Now()
 	atomic.AddUint64(&metrics.TotalRequests, 1)
 	podName := os.Getenv("HOSTNAME")
 	if podName == "" {
 		podName = "unknown"
 	}
+	atomic.AddUint64(&metrics.SuccessCount, 1)
+	recordLatency(uint64(time.Since(start).Microseconds()))
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]string{
 		"service": "e-commerce-demo",
@@ -84,15 +89,13 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 func productsHandler(w http.ResponseWriter, r *http.Request) {
 	start := time.Now()
 	atomic.AddUint64(&metrics.TotalRequests, 1)
-
-	// Simulate processing delay
 	time.Sleep(time.Duration(rand.Intn(20)) * time.Millisecond)
-
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(products)
-
 	elapsed := uint64(time.Since(start).Microseconds())
 	updateAvgResponseTime(elapsed)
+	atomic.AddUint64(&metrics.SuccessCount, 1)
+	recordLatency(elapsed)
 }
 
 func ordersHandler(w http.ResponseWriter, r *http.Request) {
@@ -100,6 +103,7 @@ func ordersHandler(w http.ResponseWriter, r *http.Request) {
 	atomic.AddUint64(&metrics.TotalRequests, 1)
 
 	if r.Method != http.MethodPost {
+		atomic.AddUint64(&metrics.ErrorCount, 1)
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
@@ -111,7 +115,6 @@ func ordersHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Find product and deduct stock
 	for i, p := range products {
 		if p.ID == order.ProductID {
 			if p.Stock < order.Quantity {
@@ -129,8 +132,6 @@ func ordersHandler(w http.ResponseWriter, r *http.Request) {
 	order.Timestamp = time.Now()
 	orders = append(orders, order)
 	atomic.AddUint64(&metrics.ActiveOrders, uint64(order.Quantity))
-
-	// Simulate order processing
 	time.Sleep(time.Duration(rand.Intn(50)) * time.Millisecond)
 
 	w.Header().Set("Content-Type", "application/json")
@@ -138,15 +139,21 @@ func ordersHandler(w http.ResponseWriter, r *http.Request) {
 
 	elapsed := uint64(time.Since(start).Microseconds())
 	updateAvgResponseTime(elapsed)
+	atomic.AddUint64(&metrics.SuccessCount, 1)
+	recordLatency(elapsed)
 }
 
 func metricsHandler(w http.ResponseWriter, r *http.Request) {
+	p95, p99 := percentileLatencies()
 	w.Header().Set("Content-Type", "application/json")
 	resp := map[string]interface{}{
 		"total_requests":    atomic.LoadUint64(&metrics.TotalRequests),
+		"success_count":     atomic.LoadUint64(&metrics.SuccessCount),
 		"active_orders":     atomic.LoadUint64(&metrics.ActiveOrders),
 		"error_count":       atomic.LoadUint64(&metrics.ErrorCount),
 		"avg_response_time": atomic.LoadUint64(&metrics.AvgResponseTime),
+		"p95_response_time": p95,
+		"p99_response_time": p99,
 		"current_rps":       atomic.LoadUint64(&metrics.CurrentRPS),
 		"uptime_seconds":    time.Since(startTime).Seconds(),
 		"pod":               os.Getenv("HOSTNAME"),
@@ -174,4 +181,32 @@ func updateAvgResponseTime(newTime uint64) {
 	}
 	newAvg := (current*(total-1) + newTime) / total
 	atomic.StoreUint64(&metrics.AvgResponseTime, newAvg)
+}
+
+func recordLatency(us uint64) {
+	latencyMu.Lock()
+	defer latencyMu.Unlock()
+	latencySamples = append(latencySamples, us)
+	if len(latencySamples) > maxLatencyBuf {
+		latencySamples = latencySamples[len(latencySamples)-maxLatencyBuf:]
+	}
+}
+
+func percentileLatencies() (p95, p99 uint64) {
+	latencyMu.Lock()
+	samples := make([]uint64, len(latencySamples))
+	copy(samples, latencySamples)
+	latencyMu.Unlock()
+
+	if len(samples) == 0 {
+		return 0, 0
+	}
+	sort.Slice(samples, func(i, j int) bool { return samples[i] < samples[j] })
+	p95 = samples[int(float64(len(samples))*0.95)]
+	p99Idx := int(float64(len(samples)) * 0.99)
+	if p99Idx >= len(samples) {
+		p99Idx = len(samples) - 1
+	}
+	p99 = samples[p99Idx]
+	return p95, p99
 }

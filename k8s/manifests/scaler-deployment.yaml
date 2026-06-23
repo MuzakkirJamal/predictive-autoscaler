@@ -18,5 +18,33 @@ spec:
         image: scaler:latest
         imagePullPolicy: IfNotPresent
         env:
-        - name: DEMO_APP_URL
-          value: "http://demo-app-service.default.svc.cluster.local:8080"
+        - name: PREDICTOR_MODE
+          value: "adaptive_window"
+        - name: WINDOW_SIZE
+          value: "5"
+        - name: PREDICTION_HORIZON
+          value: "1"
+        - name: TARGET_RPS_PER_REPLICA
+          value: "10"
+        - name: MIN_REPLICAS
+          value: "1"
+        - name: MAX_REPLICAS
+          value: "10"
+        - name: COLLECTION_INTERVAL
+          value: "5s"
+        - name: SCALING_INTERVAL
+          value: "10s"
+        - name: SCALE_COOLDOWN
+          value: "30s"
+        - name: HISTORY_SIZE
+          value: "60"
+        - name: COST_PER_REPLICA_HOUR
+          value: "0.05"
+        - name: HYBRID_MODE
+          value: "false"
+        - name: EXPERIMENT_LOG_PATH
+          value: "/tmp/experiment.jsonl"
+        - name: DEPLOYMENT_NAME
+          value: "demo-app"
+        - name: NAMESPACE
+          value: "default"
