@@ -43,6 +43,10 @@ func NewScalingExecutor(deploymentName, namespace string, min, max int32) (*Scal
 	}, nil
 }
 
+func (e *ScalingExecutor) SetCooldown(d time.Duration) {
+	e.cooldown = d
+}
+
 func (e *ScalingExecutor) GetCurrentReplicas(ctx context.Context) (int32, error) {
 	deploy, err := e.clientset.AppsV1().Deployments(e.namespace).Get(ctx, e.deploymentName, metav1.GetOptions{})
 	if err != nil {

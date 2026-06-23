@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: google-trace-workload
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: trace-workload
+        image: trace-workload:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: TRACE_TYPE
+          value: "google"
+        - name: TARGET_URL
+          value: "http://demo-app-service.default.svc.cluster.local:8080/"
+        - name: INTERVAL_SEC
+          value: "5"

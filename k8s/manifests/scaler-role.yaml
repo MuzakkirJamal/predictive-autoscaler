@@ -8,7 +8,7 @@ rules:
   verbs: ["get", "update"]
 - apiGroups: ["apps"]
   resources: ["deployments"]
-  verbs: ["get"]
+  verbs: ["get", "update", "patch"]
 - apiGroups: [""]
   resources: ["pods"]
   verbs: ["list", "get"]
