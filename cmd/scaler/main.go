@@ -84,26 +84,35 @@ func main() {
 				currentReplicas, _ = exec.GetCurrentReplicas(r.Context())
 			}
 
+			activeKey := predictor.ActiveControllerKey(cfg.PredictorMode, cfg.HybridMode)
+			controllerComparison := predictor.CompareControllers(history, 5, activeKey)
 			forecastMetrics := predictor.CompareAll(history, 5)
+			expMetrics := recorder.ExperimentMetrics(cfg.WattsPerReplica)
 			cost := recorder.CostSummary()
 
 			resp := map[string]interface{}{
-				"current_rps":        currentRPS,
-				"predicted_rps":      predictedRPS,
-				"replicas":           currentReplicas,
-				"history":            history,
-				"predictor_mode":     cfg.PredictorMode,
-				"prediction_horizon": cfg.PredictionHorizon,
-				"window_size":        cfg.WindowSize,
-				"throughput":         m.Throughput,
-				"success_rate":       m.SuccessRate,
-				"error_percent":      m.ErrorPercent,
-				"latency_p95":        m.LatencyP95,
-				"latency_p99":        m.LatencyP99,
-				"forecast_metrics":   forecastMetrics,
-				"cost_summary":       cost,
-				"scale_events":       recorder.RecentScaleEvents(20),
-				"scale_event_count":  recorder.ScaleEventCount(),
+				"current_rps":            currentRPS,
+				"predicted_rps":          predictedRPS,
+				"replicas":               currentReplicas,
+				"history":                history,
+				"predictor_mode":         cfg.PredictorMode,
+				"hybrid_mode":            cfg.HybridMode,
+				"active_controller":      experiment.ControllerDisplayName(cfg.PredictorMode, cfg.HybridMode),
+				"active_controller_key":  activeKey,
+				"prediction_horizon":     cfg.PredictionHorizon,
+				"window_size":            cfg.WindowSize,
+				"throughput":             m.Throughput,
+				"success_rate":           m.SuccessRate,
+				"error_percent":          m.ErrorPercent,
+				"latency_p95":            m.LatencyP95,
+				"latency_p99":            m.LatencyP99,
+				"forecast_metrics":       forecastMetrics,
+				"controller_comparison":  controllerComparison,
+				"experiment_metrics":     expMetrics,
+				"novelty":                experiment.NoveltyStatement(),
+				"cost_summary":           cost,
+				"scale_events":           recorder.RecentScaleEvents(20),
+				"scale_event_count":      recorder.ScaleEventCount(),
 			}
 			w.Header().Set("Content-Type", "application/json")
 			json.NewEncoder(w).Encode(resp)
@@ -143,6 +152,7 @@ func main() {
 				PredictorMode:     cfg.PredictorMode,
 				PredictionHorizon: cfg.PredictionHorizon,
 				WindowSize:        cfg.WindowSize,
+				HybridMode:        cfg.HybridMode,
 			}
 
 			if exec != nil {

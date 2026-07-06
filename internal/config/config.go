@@ -23,6 +23,7 @@ type Scaler struct {
 	HistorySize          int
 	ScaleCooldown        time.Duration
 	CostPerReplicaHour   float64
+	WattsPerReplica      float64
 	ExperimentLogPath    string
 }
 
@@ -43,6 +44,7 @@ func LoadScaler() Scaler {
 		HistorySize:          envInt("HISTORY_SIZE", 60),
 		ScaleCooldown:        envDuration("SCALE_COOLDOWN", 30*time.Second),
 		CostPerReplicaHour:   envFloat("COST_PER_REPLICA_HOUR", 0.05),
+		WattsPerReplica:      envFloat("WATTS_PER_REPLICA", 5.0),
 		ExperimentLogPath:    envString("EXPERIMENT_LOG_PATH", "/tmp/experiment.jsonl"),
 	}
 }

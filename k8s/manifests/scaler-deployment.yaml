@@ -40,6 +40,8 @@ spec:
           value: "60"
         - name: COST_PER_REPLICA_HOUR
           value: "0.05"
+        - name: WATTS_PER_REPLICA
+          value: "5"
         - name: HYBRID_MODE
           value: "false"
         - name: EXPERIMENT_LOG_PATH

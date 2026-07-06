@@ -87,6 +87,28 @@ func (r *Recorder) RecentScaleEvents(n int) []models.ScaleEvent {
 	return out
 }
 
+func (r *Recorder) AllSnapshots() []models.ExperimentSnapshot {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	out := make([]models.ExperimentSnapshot, len(r.snapshots))
+	copy(out, r.snapshots)
+	return out
+}
+
+func (r *Recorder) AllScaleEvents() []models.ScaleEvent {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	out := make([]models.ScaleEvent, len(r.scaleEvents))
+	copy(out, r.scaleEvents)
+	return out
+}
+
+func (r *Recorder) ExperimentMetrics(wattsPerReplica float64) models.ExperimentMetrics {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return ComputeMetrics(r.snapshots, r.scaleEvents, r.replicaHours, r.costPerHour, wattsPerReplica)
+}
+
 func (r *Recorder) writeJSONL(v interface{}) {
 	if r.logPath == "" {
 		return
