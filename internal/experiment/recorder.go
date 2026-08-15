@@ -9,7 +9,8 @@ import (
 	"github.com/MuzakkirJamal/predictive-autoscaler/pkg/models"
 )
 
-// Recorder persists experiment snapshots and scale events for reproducibility analysis.
+// Recorder persists experiment snapshots and scale events
+// for reproducibility and analysis.
 type Recorder struct {
 	logPath      string
 	scaleEvents  []models.ScaleEvent
@@ -22,51 +23,103 @@ type Recorder struct {
 	mu           sync.Mutex
 }
 
-func NewRecorder(logPath string, costPerHour float64, method string) *Recorder {
+func NewRecorder(
+	logPath string,
+	costPerHour float64,
+	method string,
+) *Recorder {
+	if costPerHour < 0 {
+		costPerHour = 0
+	}
+
 	return &Recorder{
 		logPath:     logPath,
 		costPerHour: costPerHour,
 		method:      method,
-		lastTick:    time.Now(),
 		scaleEvents: make([]models.ScaleEvent, 0),
 		snapshots:   make([]models.ExperimentSnapshot, 0),
 	}
 }
 
-func (r *Recorder) RecordSnapshot(snap models.ExperimentSnapshot) {
+func (r *Recorder) RecordSnapshot(
+	snap models.ExperimentSnapshot,
+) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.snapshots = append(r.snapshots, snap)
-	r.accumulateReplicaHours(snap.Replicas)
+
+	r.snapshots = append(
+		r.snapshots,
+		snap,
+	)
+
+	r.accumulateReplicaHours(
+		snap.Timestamp,
+		snap.Replicas,
+	)
+
 	r.writeJSONL(snap)
 }
 
-func (r *Recorder) RecordScaleEvent(event models.ScaleEvent) {
+func (r *Recorder) RecordScaleEvent(
+	event models.ScaleEvent,
+) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.scaleEvents = append(r.scaleEvents, event)
+
+	// A scale event must represent an actual change.
+	if event.FromReplicas == event.ToReplicas {
+		return
+	}
+
+	r.scaleEvents = append(
+		r.scaleEvents,
+		event,
+	)
+
 	r.writeJSONL(event)
 }
 
-func (r *Recorder) accumulateReplicaHours(replicas int32) {
-	now := time.Now()
-	elapsed := now.Sub(r.lastTick).Hours()
-	if r.lastReplicas > 0 && elapsed > 0 {
-		r.replicaHours += float64(r.lastReplicas) * elapsed
+func (r *Recorder) accumulateReplicaHours(
+	timestamp time.Time,
+	replicas int32,
+) {
+	if timestamp.IsZero() {
+		timestamp = time.Now()
 	}
+
+	// First snapshot establishes the accounting baseline.
+	if r.lastTick.IsZero() {
+		r.lastTick = timestamp
+		r.lastReplicas = replicas
+		return
+	}
+
+	elapsed := timestamp.
+		Sub(r.lastTick).
+		Hours()
+
+	if elapsed > 0 &&
+		r.lastReplicas > 0 {
+
+		r.replicaHours +=
+			float64(r.lastReplicas) * elapsed
+	}
+
+	r.lastTick = timestamp
 	r.lastReplicas = replicas
-	r.lastTick = now
 }
 
 func (r *Recorder) ScaleEventCount() int {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+
 	return len(r.scaleEvents)
 }
 
 func (r *Recorder) CostSummary() models.CostSummary {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+
 	return models.CostSummary{
 		Method:           r.method,
 		ReplicaHours:     r.replicaHours,
@@ -75,58 +128,110 @@ func (r *Recorder) CostSummary() models.CostSummary {
 	}
 }
 
-func (r *Recorder) RecentScaleEvents(n int) []models.ScaleEvent {
+func (r *Recorder) RecentScaleEvents(
+	n int,
+) []models.ScaleEvent {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+
+	if n <= 0 {
+		return []models.ScaleEvent{}
+	}
+
 	if n > len(r.scaleEvents) {
 		n = len(r.scaleEvents)
 	}
+
 	start := len(r.scaleEvents) - n
-	out := make([]models.ScaleEvent, n)
-	copy(out, r.scaleEvents[start:])
+
+	out := make(
+		[]models.ScaleEvent,
+		n,
+	)
+
+	copy(
+		out,
+		r.scaleEvents[start:],
+	)
+
 	return out
 }
 
 func (r *Recorder) AllSnapshots() []models.ExperimentSnapshot {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	out := make([]models.ExperimentSnapshot, len(r.snapshots))
-	copy(out, r.snapshots)
+
+	out := make(
+		[]models.ExperimentSnapshot,
+		len(r.snapshots),
+	)
+
+	copy(
+		out,
+		r.snapshots,
+	)
+
 	return out
 }
 
 func (r *Recorder) AllScaleEvents() []models.ScaleEvent {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	out := make([]models.ScaleEvent, len(r.scaleEvents))
-	copy(out, r.scaleEvents)
+
+	out := make(
+		[]models.ScaleEvent,
+		len(r.scaleEvents),
+	)
+
+	copy(
+		out,
+		r.scaleEvents,
+	)
+
 	return out
 }
 
-func (r *Recorder) ExperimentMetrics(wattsPerReplica float64) models.ExperimentMetrics {
+func (r *Recorder) ExperimentMetrics(
+	wattsPerReplica float64,
+) models.ExperimentMetrics {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	return ComputeMetrics(r.snapshots, r.scaleEvents, r.replicaHours, r.costPerHour, wattsPerReplica)
+
+	return ComputeMetrics(
+		r.snapshots,
+		r.scaleEvents,
+		r.replicaHours,
+		r.costPerHour,
+		wattsPerReplica,
+	)
 }
 
 func (r *Recorder) writeJSONL(v interface{}) {
 	if r.logPath == "" {
 		return
 	}
-	f, err := os.OpenFile(r.logPath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+
+	f, err := os.OpenFile(
+		r.logPath,
+		os.O_APPEND|os.O_CREATE|os.O_WRONLY,
+		0644,
+	)
 	if err != nil {
 		return
 	}
 	defer f.Close()
+
 	data, err := json.Marshal(v)
 	if err != nil {
 		return
 	}
-	f.Write(data)
-	f.Write([]byte("\n"))
+
+	_, _ = f.Write(data)
+	_, _ = f.Write([]byte("\n"))
 }
 
-// HorizonStudyResult captures metrics for a prediction horizon experiment.
+// HorizonStudyResult captures metrics for a prediction
+// horizon experiment.
 type HorizonStudyResult struct {
 	HorizonSeconds int     `json:"horizon_seconds"`
 	P95Latency     float64 `json:"p95_latency_ms"`

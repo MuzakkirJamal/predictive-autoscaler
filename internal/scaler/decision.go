@@ -1,6 +1,10 @@
 package scaler
 
-import "github.com/MuzakkirJamal/predictive-autoscaler/pkg/models"
+import (
+	"math"
+
+	"github.com/MuzakkirJamal/predictive-autoscaler/pkg/models"
+)
 
 type DecisionEngine struct {
 	targetRPS            float64
@@ -11,6 +15,18 @@ type DecisionEngine struct {
 }
 
 func NewDecisionEngine(targetRPS float64, min, max int32) *DecisionEngine {
+	if targetRPS <= 0 {
+		targetRPS = 1.0
+	}
+
+	if min < 1 {
+		min = 1
+	}
+
+	if max < min {
+		max = min
+	}
+
 	return &DecisionEngine{
 		targetRPS:   targetRPS,
 		minReplicas: min,
@@ -18,7 +34,33 @@ func NewDecisionEngine(targetRPS float64, min, max int32) *DecisionEngine {
 	}
 }
 
-func NewHybridDecisionEngine(targetRPS float64, min, max int32, feedbackWeight float64) *DecisionEngine {
+func NewHybridDecisionEngine(
+	targetRPS float64,
+	min, max int32,
+	feedbackWeight float64,
+) *DecisionEngine {
+	if targetRPS <= 0 {
+		targetRPS = 1.0
+	}
+
+	if min < 1 {
+		min = 1
+	}
+
+	if max < min {
+		max = min
+	}
+
+	// Feedback weight must remain in [0,1].
+	// 0.0 = purely predictive
+	// 1.0 = purely reactive
+	if feedbackWeight < 0 {
+		feedbackWeight = 0
+	}
+	if feedbackWeight > 1 {
+		feedbackWeight = 1
+	}
+
 	return &DecisionEngine{
 		targetRPS:            targetRPS,
 		minReplicas:          min,
@@ -28,47 +70,101 @@ func NewHybridDecisionEngine(targetRPS float64, min, max int32, feedbackWeight f
 	}
 }
 
-func (d *DecisionEngine) CalculateDesiredReplicasWithRPS(currentReplicas int32, rps float64) int32 {
-	if rps <= 0 {
-		return currentReplicas
+// CalculateDesiredReplicasWithRPS converts a workload value into a
+// bounded replica target.
+func (d *DecisionEngine) CalculateDesiredReplicasWithRPS(
+	currentReplicas int32,
+	rps float64,
+) int32 {
+	_ = currentReplicas
+
+	// A negative workload prediction is physically meaningless.
+	if rps < 0 {
+		rps = 0
 	}
-	desired := int32(rps / d.targetRPS)
-	if desired < 1 {
-		desired = 1
+
+	// For zero workload, move toward the configured minimum.
+	if rps == 0 {
+		return d.minReplicas
 	}
+
+	// Use ceiling rather than truncation so the calculated capacity
+	// does not undershoot the required workload.
+	desired := int32(math.Ceil(rps / d.targetRPS))
+
 	return d.clamp(desired)
 }
 
-// CalculateHybridReplicas combines predictive forecast with reactive feedback correction.
-// effectiveRPS = predictedRPS + feedbackWeight * (currentRPS - predictedRPS)
-func (d *DecisionEngine) CalculateHybridReplicas(currentReplicas int32, currentRPS, predictedRPS float64) int32 {
+// CalculateHybridReplicas combines predictive forecasting with
+// reactive feedback correction.
+//
+// effectiveRPS = predictedRPS +
+//
+//	feedbackWeight * (currentRPS - predictedRPS)
+//
+// Equivalently:
+//
+// effectiveRPS = (1-w)*predictedRPS + w*currentRPS
+//
+// With w=0.30:
+// effectiveRPS = 0.70*predictedRPS + 0.30*currentRPS
+func (d *DecisionEngine) CalculateHybridReplicas(
+	currentReplicas int32,
+	currentRPS,
+	predictedRPS float64,
+) int32 {
 	if !d.hybridMode {
-		return d.CalculateDesiredReplicasWithRPS(currentReplicas, predictedRPS)
+		return d.CalculateDesiredReplicasWithRPS(
+			currentReplicas,
+			predictedRPS,
+		)
 	}
-	effectiveRPS := predictedRPS + d.hybridFeedbackWeight*(currentRPS-predictedRPS)
-	if effectiveRPS <= 0 {
-		return currentReplicas
+
+	// Physical constraint.
+	if currentRPS < 0 {
+		currentRPS = 0
 	}
-	desired := int32(effectiveRPS / d.targetRPS)
-	if desired < 1 {
-		desired = 1
+
+	if predictedRPS < 0 {
+		predictedRPS = 0
 	}
-	return d.clamp(desired)
+
+	effectiveRPS :=
+		predictedRPS +
+			d.hybridFeedbackWeight*(currentRPS-predictedRPS)
+
+	if effectiveRPS < 0 {
+		effectiveRPS = 0
+	}
+
+	return d.CalculateDesiredReplicasWithRPS(
+		currentReplicas,
+		effectiveRPS,
+	)
 }
 
-func (d *DecisionEngine) CalculateDesiredReplicas(currentReplicas int32, metrics []models.MetricPoint) int32 {
+func (d *DecisionEngine) CalculateDesiredReplicas(
+	currentReplicas int32,
+	metrics []models.MetricPoint,
+) int32 {
 	if len(metrics) == 0 {
 		return currentReplicas
 	}
-	return d.CalculateDesiredReplicasWithRPS(currentReplicas, metrics[len(metrics)-1].RPS)
+
+	return d.CalculateDesiredReplicasWithRPS(
+		currentReplicas,
+		metrics[len(metrics)-1].RPS,
+	)
 }
 
 func (d *DecisionEngine) clamp(desired int32) int32 {
 	if desired < d.minReplicas {
 		desired = d.minReplicas
 	}
+
 	if desired > d.maxReplicas {
 		desired = d.maxReplicas
 	}
+
 	return desired
 }
