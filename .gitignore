@@ -43,3 +43,9 @@ Thumbs.db
 # Duplicate experimental archive
 /experiment-results.zip
 
+
+# Private research audit and manuscript working directories
+/experiment-results/**/research-audit/
+/experiment-results/**/research-audit-*/
+/experiment-results/**/*.zip
+
