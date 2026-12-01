@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "721a0fdb-cceb-47f6-92b7-2919c266bda8",
+  "artifact_integrity": "verified",
+  "measurement_completeness_policy": "Retain every raw snapshot; use only window_complete=true snapshots in derived metrics; report complete/incomplete counts and missing-pod/rate-baseline causes. Completeness rate is descriptive, not a pass threshold.",
+  "snapshot_count": 11,
+  "complete_snapshot_count": 8,
+  "incomplete_snapshot_count": 3,
+  "complete_snapshot_fraction": 0.7272727272727273,
+  "snapshots_with_missing_pods": 0,
+  "snapshots_with_rate_invalid_pods": 3,
+  "snapshots_during_replica_transitions": 10,
+  "load_generator_steps": 100,
+  "successful_requests": 11139,
+  "failed_requests": 0,
+  "timed_out_requests": 0,
+  "measurement_start_replicas": {
+    "desired": 2,
+    "actual": 2,
+    "ready": 2
+  },
+  "manifest_status": "completed",
+  "artifact_errors": [],
+  "artifact_sha256": {
+    "721a0fdb-cceb-47f6-92b7-2919c266bda8-manifest.json": "6ad08a2b71c1b2079b091763b4a0ee4a2d565647a5eb6543266befb4d13b3466",
+    "721a0fdb-cceb-47f6-92b7-2919c266bda8-scaler.jsonl": "37e7ade1cf3168e17702037e7ec957d3ec217a5df0b5edc182151759396a0fd5",
+    "721a0fdb-cceb-47f6-92b7-2919c266bda8-loadgen.jsonl": "b32c8ac6f215ca0269a5e41c3421b36654e62979dba58d0ede1143c8d9b2cfa5"
+  },
+  "artifacts": [
+    "721a0fdb-cceb-47f6-92b7-2919c266bda8-manifest.json",
+    "721a0fdb-cceb-47f6-92b7-2919c266bda8-scaler.jsonl",
+    "721a0fdb-cceb-47f6-92b7-2919c266bda8-loadgen.jsonl",
+    "721a0fdb-cceb-47f6-92b7-2919c266bda8-run.json"
+  ],
+  "minimum_complete_snapshot_fraction": 0.8,
+  "eligible_for_comparison": false,
+  "run_role": "instrumentation_pilot",
+  "eligibility_note": "This pilot predates the 80% comparison threshold. Its 8/11 (72.7%) complete snapshots are below the subsequently adopted threshold, so it is not eligible for controller comparisons."
+}

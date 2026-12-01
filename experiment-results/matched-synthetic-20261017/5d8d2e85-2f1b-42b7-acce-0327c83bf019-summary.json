@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "run_id": "5d8d2e85-2f1b-42b7-acce-0327c83bf019",
+  "artifact_integrity": "verified",
+  "measurement_completeness_policy": "Retain every raw snapshot; use only window_complete=true snapshots in derived metrics; report expected and observed windows, plus scale-up/scale-down completeness and missing-pod/rate-baseline causes. Require at least 80% of expected measurement snapshots complete for cross-controller comparison.",
+  "snapshot_count": 50,
+  "expected_measurement_snapshot_count": 128,
+  "complete_snapshot_count": 42,
+  "incomplete_snapshot_count": 8,
+  "complete_snapshot_fraction": 0.328125,
+  "minimum_complete_snapshot_fraction": 0.8,
+  "eligible_for_comparison": false,
+  "snapshots_with_missing_pods": 0,
+  "snapshots_with_rate_invalid_pods": 8,
+  "snapshots_with_unready_replicas": 0,
+  "snapshots_actual_differs_from_controller_target": 43,
+  "scale_up_completeness": {
+    "snapshot_count": 8,
+    "complete_snapshot_count": 0,
+    "incomplete_snapshot_count": 8,
+    "snapshots_with_missing_pods": 0,
+    "snapshots_with_rate_invalid_pods": 8,
+    "missing_pod_scrape_failures": 0,
+    "invalid_rate_baseline_pods": 28,
+    "replica_states": [
+      {
+        "timestamp": "2026-10-17T14:43:42.328039248Z",
+        "desired": 13,
+        "actual": 12,
+        "ready": 12
+      },
+      {
+        "timestamp": "2026-10-17T14:30:30.653193474Z",
+        "desired": 6,
+        "actual": 6,
+        "ready": 6
+      },
+      {
+        "timestamp": "2026-10-17T14:43:02.334253484Z",
+        "desired": 8,
+        "actual": 8,
+        "ready": 8
+      },
+      {
+        "timestamp": "2026-10-17T14:45:02.32339376Z",
+        "desired": 30,
+        "actual": 29,
+        "ready": 29
+      },
+      {
+        "timestamp": "2026-10-17T14:29:50.652112942Z",
+        "desired": 5,
+        "actual": 4,
+        "ready": 4
+      },
+      {
+        "timestamp": "2026-10-17T14:49:16.56609397Z",
+        "desired": 6,
+        "actual": 6,
+        "ready": 6
+      },
+      {
+        "timestamp": "2026-10-17T14:29:10.658133743Z",
+        "desired": 3,
+        "actual": 3,
+        "ready": 3
+      },
+      {
+        "timestamp": "2026-10-17T14:44:22.324015951Z",
+        "desired": 21,
+        "actual": 20,
+        "ready": 20
+      }
+    ]
+  },
+  "scale_down_completeness": {
+    "snapshot_count": 4,
+    "complete_snapshot_count": 4,
+    "incomplete_snapshot_count": 0,
+    "snapshots_with_missing_pods": 0,
+    "snapshots_with_rate_invalid_pods": 0,
+    "missing_pod_scrape_failures": 0,
+    "invalid_rate_baseline_pods": 0,
+    "replica_states": [
+      {
+        "timestamp": "2026-10-17T14:49:56.562162805Z",
+        "desired": 6,
+        "actual": 5,
+        "ready": 5
+      },
+      {
+        "timestamp": "2026-10-17T14:47:36.564701233Z",
+        "desired": 14,
+        "actual": 7,
+        "ready": 7
+      },
+      {
+        "timestamp": "2026-10-17T14:48:16.567822686Z",
+        "desired": 6,
+        "actual": 5,
+        "ready": 5
+      },
+      {
+        "timestamp": "2026-10-17T14:45:42.318011372Z",
+        "desired": 23,
+        "actual": 24,
+        "ready": 24
+      }
+    ]
+  },
+  "load_generator_steps": 100,
+  "successful_requests": 55333,
+  "failed_requests": 26,
+  "timed_out_requests": 0,
+  "measurement_start_replicas": {
+    "desired": 2,
+    "actual": 2,
+    "ready": 2
+  },
+  "manifest_status": "completed",
+  "artifact_errors": [],
+  "artifact_sha256": {
+    "5d8d2e85-2f1b-42b7-acce-0327c83bf019-manifest.json": "58d2930b9486a0bb1b680aecbd53a4fea6520b1cf01109657c59825ad094a76d",
+    "5d8d2e85-2f1b-42b7-acce-0327c83bf019-scaler.jsonl": "877da786154e5185cc547bc494459eeaa30e03f85dde0097822330c3892d575b",
+    "5d8d2e85-2f1b-42b7-acce-0327c83bf019-loadgen.jsonl": "ddef91b056921cd8026afac478b55c917174eec8b0a72a225c7969b84141df44"
+  },
+  "artifacts": [
+    "5d8d2e85-2f1b-42b7-acce-0327c83bf019-manifest.json",
+    "5d8d2e85-2f1b-42b7-acce-0327c83bf019-scaler.jsonl",
+    "5d8d2e85-2f1b-42b7-acce-0327c83bf019-loadgen.jsonl",
+    "5d8d2e85-2f1b-42b7-acce-0327c83bf019-run.json"
+  ]
+}

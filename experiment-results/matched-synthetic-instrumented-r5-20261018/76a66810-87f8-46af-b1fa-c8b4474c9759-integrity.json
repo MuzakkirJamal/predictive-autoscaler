@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "run_id": "76a66810-87f8-46af-b1fa-c8b4474c9759",
+  "artifact_sha256": {
+    "76a66810-87f8-46af-b1fa-c8b4474c9759-loadgen.log": "9848b78b3cdddaa145b4a5ec19a70f98157ce41a20a2172d7c00bd4a936c422d",
+    "76a66810-87f8-46af-b1fa-c8b4474c9759-scaler.log": "b5b90e80385b82a8dfd4c14ac5859a25eb0a3043749049f7e561a6d37fba879a",
+    "76a66810-87f8-46af-b1fa-c8b4474c9759-scaler.jsonl": "7c46cc188fb3976b234f120d9a9d335e7edfa75d0e66e4c598cbcd68bc2fbccf",
+    "76a66810-87f8-46af-b1fa-c8b4474c9759-manifest.json": "952b505a8e7309ab63b78fafafecb7f16713dbaa1db8135bb637c60f827d3b8b",
+    "76a66810-87f8-46af-b1fa-c8b4474c9759-loadgen.jsonl": "21e57bb1ceeb42dee8a74cd391085429014b293de3d0a76c081b0bd714c8be22",
+    "76a66810-87f8-46af-b1fa-c8b4474c9759-summary.json": "d6275c2458456b0883d6eaef5b5151bb69abaeda24602c517e9f3be3b58c460e",
+    "76a66810-87f8-46af-b1fa-c8b4474c9759-run.json": "aa29498acdcc8a3a0afad8bab80c33ce7094375d1ab7e77a6032dfb1e12f4c27"
+  }
+}

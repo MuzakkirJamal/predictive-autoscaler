@@ -1,0 +1,399 @@
+2026/10/18 10:23:40 Hybrid predictive-reactive controller enabled (feedback weight=1.00)
+2026/10/18 10:23:40 Experiment run started: run_id=03652f54-92e8-40b2-af0d-c07bcbc75a1a records=/var/lib/predictive-autoscaler/experiment.03652f54-92e8-40b2-af0d-c07bcbc75a1a.jsonl manifest=/var/lib/predictive-autoscaler/experiment.03652f54-92e8-40b2-af0d-c07bcbc75a1a.jsonl.manifest.json
+2026/10/18 10:23:40 Scaler config: predictor=adaptive_window window=5 horizon_samples=2 collection_interval=5s scaling_interval=10s target_rps_per_replica=10.0 min_replicas=1 max_replicas=unbounded hybrid=true feedback_weight=1.00
+2026/10/18 10:23:40 Experiment collector priming period: warmup=60s; scaling decisions and experiment snapshots wait for a complete positive-traffic window
+2026/10/18 10:23:40 API server listening on :8081
+2026/10/18 10:23:40 Metrics collector started, fetching every 5s
+2026/10/18 10:23:45 Collector pod diagnostic: pod=demo-app-5bf7696965-pxlp5 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.206 readiness_at=2026-10-18 10:23:33 +0000 UTC
+2026/10/18 10:23:45 Collector pod diagnostic: pod=demo-app-5bf7696965-w5clz ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.34 readiness_at=2026-10-18 10:23:39 +0000 UTC
+2026/10/18 10:23:45 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=2 complete=false missing=[] rate_invalid=[demo-app-5bf7696965-pxlp5 demo-app-5bf7696965-w5clz]
+2026/10/18 10:23:50 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:23:55 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:00 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:05 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:10 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:15 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:20 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:25 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:30 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:35 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:40 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:45 Collected observed_rps=13.60 successful_throughput=13.60 success=100.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:50 Experiment forecast history seeded from first complete positive-traffic window: observed_rps=13.60
+2026/10/18 10:24:50 Collected observed_rps=21.40 successful_throughput=21.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:24:55 Collected observed_rps=23.40 successful_throughput=23.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:00 Experiment measurement phase started: observed_rps=23.40 responding_pods=2
+2026/10/18 10:25:00 RPS=23.4 predicted=22.7 p95=0.0ms throughput=23.4 success=100.0% errors=0.00%
+2026/10/18 10:25:00 Collected observed_rps=25.40 successful_throughput=25.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:00 Scaling decision: current=2 desired=3 current_rps=23.4 predicted_rps=22.7
+2026/10/18 10:25:00 Scaling deployment demo-app from 2 to 3 replicas
+2026/10/18 10:25:00 Scale action outcome=accepted: 2 -> 3 (desired=3)
+2026/10/18 10:25:01 Collector pod diagnostic: pod=demo-app-5bf7696965-zwqk2 running unready pre-ready scrape succeeded; pod_ip=10.244.1.80 baseline_at=2026-10-18 10:25:01.012069564 +0000 UTC m=+81.017007642
+2026/10/18 10:25:05 Collected observed_rps=27.60 successful_throughput=27.60 success=100.0% errors=0.00% p95=0.0ms responding_pods=2/2 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:10 RPS=27.6 predicted=27.0 p95=0.0ms throughput=27.6 success=100.0% errors=0.00%
+2026/10/18 10:25:10 Collector pod diagnostic: pod=demo-app-5bf7696965-zwqk2 ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.80 baseline_at=2026-10-18 10:25:01.012069564 +0000 UTC m=+81.017007642 readiness_at=2026-10-18 10:25:05 +0000 UTC
+2026/10/18 10:25:10 Collected observed_rps=29.40 successful_throughput=29.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=3/3 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:10 Scaling decision: current=3 desired=3 current_rps=27.6 predicted_rps=27.0
+2026/10/18 10:25:15 Collector pod diagnostic: pod=demo-app-5bf7696965-zwqk2 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.80 readiness_at=2026-10-18 10:25:05 +0000 UTC
+2026/10/18 10:25:15 Collected observed_rps=31.60 successful_throughput=31.60 success=100.0% errors=0.00% p95=0.0ms responding_pods=3/3 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:20 RPS=31.6 predicted=31.1 p95=0.0ms throughput=31.6 success=100.0% errors=0.00%
+2026/10/18 10:25:20 Collected observed_rps=33.18 successful_throughput=33.18 success=100.0% errors=0.00% p95=0.0ms responding_pods=3/3 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:20 Scaling decision: current=3 desired=4 current_rps=31.6 predicted_rps=31.1
+2026/10/18 10:25:20 Cooldown active, suppressing scale from 3 to 4
+2026/10/18 10:25:20 Scale action outcome=cooldown_suppressed: 3 -> 4 (desired=4)
+2026/10/18 10:25:25 Collected observed_rps=35.43 successful_throughput=35.43 success=100.0% errors=0.00% p95=0.0ms responding_pods=3/3 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:30 RPS=35.4 predicted=34.9 p95=0.0ms throughput=35.4 success=100.0% errors=0.00%
+2026/10/18 10:25:30 Collected observed_rps=37.40 successful_throughput=37.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=3/3 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:30 Scaling decision: current=3 desired=4 current_rps=35.4 predicted_rps=34.9
+2026/10/18 10:25:30 Cooldown active, suppressing scale from 3 to 4
+2026/10/18 10:25:30 Scale action outcome=cooldown_suppressed: 3 -> 4 (desired=4)
+2026/10/18 10:25:35 Collected observed_rps=39.61 successful_throughput=39.61 success=100.0% errors=0.00% p95=0.0ms responding_pods=3/3 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:40 RPS=39.6 predicted=39.1 p95=0.0ms throughput=39.6 success=100.0% errors=0.00%
+2026/10/18 10:25:40 Collected observed_rps=41.19 successful_throughput=41.19 success=100.0% errors=0.00% p95=0.0ms responding_pods=3/3 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:40 Scaling decision: current=3 desired=4 current_rps=39.6 predicted_rps=39.1
+2026/10/18 10:25:40 Scaling deployment demo-app from 3 to 4 replicas
+2026/10/18 10:25:40 Scale action outcome=accepted: 3 -> 4 (desired=4)
+2026/10/18 10:25:42 Collector pod diagnostic: pod=demo-app-5bf7696965-2q9lr running unready pre-ready scrape succeeded; pod_ip=10.244.2.209 baseline_at=2026-10-18 10:25:42.009408714 +0000 UTC m=+122.015905671
+2026/10/18 10:25:45 Collected observed_rps=43.40 successful_throughput=43.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=3/3 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:50 RPS=43.4 predicted=42.9 p95=0.0ms throughput=43.4 success=100.0% errors=0.00%
+2026/10/18 10:25:50 Collector pod diagnostic: pod=demo-app-5bf7696965-2q9lr ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.209 baseline_at=2026-10-18 10:25:42.009408714 +0000 UTC m=+122.015905671 readiness_at=2026-10-18 10:25:45 +0000 UTC
+2026/10/18 10:25:50 Collected observed_rps=45.40 successful_throughput=45.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=4/4 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:25:50 Scaling decision: current=4 desired=5 current_rps=43.4 predicted_rps=42.9
+2026/10/18 10:25:50 Cooldown active, suppressing scale from 4 to 5
+2026/10/18 10:25:50 Scale action outcome=cooldown_suppressed: 4 -> 5 (desired=5)
+2026/10/18 10:25:55 Collector pod diagnostic: pod=demo-app-5bf7696965-2q9lr ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.209 readiness_at=2026-10-18 10:25:45 +0000 UTC
+2026/10/18 10:25:55 Collected observed_rps=47.38 successful_throughput=47.38 success=100.0% errors=0.00% p95=0.0ms responding_pods=4/4 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:00 RPS=47.4 predicted=46.9 p95=0.0ms throughput=47.4 success=100.0% errors=0.00%
+2026/10/18 10:26:00 Scaling decision: current=4 desired=5 current_rps=47.4 predicted_rps=46.9
+2026/10/18 10:26:00 Collected observed_rps=49.61 successful_throughput=49.61 success=100.0% errors=0.00% p95=0.0ms responding_pods=4/4 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:00 Cooldown active, suppressing scale from 4 to 5
+2026/10/18 10:26:00 Scale action outcome=cooldown_suppressed: 4 -> 5 (desired=5)
+2026/10/18 10:26:05 Collected observed_rps=51.02 successful_throughput=51.02 success=100.0% errors=0.00% p95=0.0ms responding_pods=4/4 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:10 RPS=51.0 predicted=50.6 p95=0.0ms throughput=51.0 success=100.0% errors=0.00%
+2026/10/18 10:26:10 Collected observed_rps=53.40 successful_throughput=53.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=4/4 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:10 Scaling decision: current=4 desired=6 current_rps=51.0 predicted_rps=50.6
+2026/10/18 10:26:10 Cooldown active, suppressing scale from 4 to 6
+2026/10/18 10:26:10 Scale action outcome=cooldown_suppressed: 4 -> 6 (desired=6)
+2026/10/18 10:26:15 Collected observed_rps=55.40 successful_throughput=55.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=4/4 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:20 RPS=55.4 predicted=54.9 p95=0.0ms throughput=55.4 success=100.0% errors=0.00%
+2026/10/18 10:26:20 Collected observed_rps=57.40 successful_throughput=57.40 success=100.0% errors=0.00% p95=0.0ms responding_pods=4/4 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:20 Scaling decision: current=4 desired=6 current_rps=55.4 predicted_rps=54.9
+2026/10/18 10:26:20 Scaling deployment demo-app from 4 to 6 replicas
+2026/10/18 10:26:20 Scale action outcome=accepted: 4 -> 6 (desired=6)
+2026/10/18 10:26:22 Collector pod diagnostic: pod=demo-app-5bf7696965-5cbht running unready pre-ready scrape succeeded; pod_ip=10.244.0.35 baseline_at=2026-10-18 10:26:22.008454627 +0000 UTC m=+162.016624860
+2026/10/18 10:26:22 Collector pod diagnostic: pod=demo-app-5bf7696965-pmjhc running unready pre-ready scrape succeeded; pod_ip=10.244.1.81 baseline_at=2026-10-18 10:26:22.009129975 +0000 UTC m=+162.017300208
+2026/10/18 10:26:25 Collected observed_rps=59.39 successful_throughput=59.39 success=100.0% errors=0.00% p95=0.0ms responding_pods=4/4 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:30 RPS=59.4 predicted=58.9 p95=0.0ms throughput=59.4 success=100.0% errors=0.00%
+2026/10/18 10:26:30 Collector pod diagnostic: pod=demo-app-5bf7696965-5cbht ready scrape succeeded using pre-ready baseline; pod_ip=10.244.0.35 baseline_at=2026-10-18 10:26:22.008454627 +0000 UTC m=+162.016624860 readiness_at=2026-10-18 10:26:25 +0000 UTC
+2026/10/18 10:26:30 Collector pod diagnostic: pod=demo-app-5bf7696965-pmjhc ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.81 baseline_at=2026-10-18 10:26:22.009129975 +0000 UTC m=+162.017300208 readiness_at=2026-10-18 10:26:25 +0000 UTC
+2026/10/18 10:26:30 Scaling decision: current=6 desired=6 current_rps=59.4 predicted_rps=58.9
+2026/10/18 10:26:30 Collected observed_rps=61.41 successful_throughput=61.41 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:35 Collector pod diagnostic: pod=demo-app-5bf7696965-5cbht ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.35 readiness_at=2026-10-18 10:26:25 +0000 UTC
+2026/10/18 10:26:35 Collector pod diagnostic: pod=demo-app-5bf7696965-pmjhc ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.81 readiness_at=2026-10-18 10:26:25 +0000 UTC
+2026/10/18 10:26:35 Collected observed_rps=63.17 successful_throughput=63.17 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:40 RPS=63.2 predicted=62.7 p95=0.0ms throughput=63.2 success=100.0% errors=0.00%
+2026/10/18 10:26:40 Collected observed_rps=65.22 successful_throughput=65.22 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:40 Scaling decision: current=6 desired=7 current_rps=63.2 predicted_rps=62.7
+2026/10/18 10:26:40 Cooldown active, suppressing scale from 6 to 7
+2026/10/18 10:26:40 Scale action outcome=cooldown_suppressed: 6 -> 7 (desired=7)
+2026/10/18 10:26:45 Collected observed_rps=67.41 successful_throughput=67.41 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:50 RPS=67.4 predicted=66.9 p95=0.0ms throughput=67.4 success=100.0% errors=0.00%
+2026/10/18 10:26:50 Scaling decision: current=6 desired=7 current_rps=67.4 predicted_rps=66.9
+2026/10/18 10:26:50 Collected observed_rps=69.39 successful_throughput=69.39 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:50 Cooldown active, suppressing scale from 6 to 7
+2026/10/18 10:26:50 Scale action outcome=cooldown_suppressed: 6 -> 7 (desired=7)
+2026/10/18 10:26:55 Collected observed_rps=71.38 successful_throughput=71.38 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:26:59 RPS=71.4 predicted=70.9 p95=0.0ms throughput=71.4 success=100.0% errors=0.00%
+2026/10/18 10:27:00 Scaling decision: current=6 desired=8 current_rps=71.4 predicted_rps=70.9
+2026/10/18 10:27:00 Collected observed_rps=73.23 successful_throughput=73.23 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:00 Scaling deployment demo-app from 6 to 8 replicas
+2026/10/18 10:27:00 Scale action outcome=accepted: 6 -> 8 (desired=8)
+2026/10/18 10:27:02 Collector pod diagnostic: pod=demo-app-5bf7696965-lvn2g running unready pre-ready scrape succeeded; pod_ip=10.244.1.82 baseline_at=2026-10-18 10:27:02.003411165 +0000 UTC m=+202.016087719
+2026/10/18 10:27:02 Collector pod diagnostic: pod=demo-app-5bf7696965-vznx5 running unready pre-ready scrape succeeded; pod_ip=10.244.2.210 baseline_at=2026-10-18 10:27:02.004114807 +0000 UTC m=+202.016791357
+2026/10/18 10:27:05 Collected observed_rps=75.18 successful_throughput=75.18 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:09 RPS=75.2 predicted=74.7 p95=0.0ms throughput=75.2 success=100.0% errors=0.00%
+2026/10/18 10:27:10 Collector pod diagnostic: pod=demo-app-5bf7696965-lvn2g ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.82 baseline_at=2026-10-18 10:27:02.003411165 +0000 UTC m=+202.016087719 readiness_at=2026-10-18 10:27:05 +0000 UTC
+2026/10/18 10:27:10 Scaling decision: current=8 desired=8 current_rps=75.2 predicted_rps=74.7
+2026/10/18 10:27:10 Collector pod diagnostic: pod=demo-app-5bf7696965-vznx5 ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.210 baseline_at=2026-10-18 10:27:02.004114807 +0000 UTC m=+202.016791357 readiness_at=2026-10-18 10:27:05 +0000 UTC
+2026/10/18 10:27:10 Collected observed_rps=77.39 successful_throughput=77.39 success=100.0% errors=0.00% p95=0.0ms responding_pods=8/8 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:15 Collector pod diagnostic: pod=demo-app-5bf7696965-lvn2g ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.82 readiness_at=2026-10-18 10:27:05 +0000 UTC
+2026/10/18 10:27:15 Collector pod diagnostic: pod=demo-app-5bf7696965-vznx5 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.210 readiness_at=2026-10-18 10:27:05 +0000 UTC
+2026/10/18 10:27:15 Collected observed_rps=79.20 successful_throughput=79.20 success=100.0% errors=0.00% p95=0.0ms responding_pods=8/8 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:19 RPS=79.2 predicted=78.7 p95=0.0ms throughput=79.2 success=100.0% errors=0.00%
+2026/10/18 10:27:20 Scaling decision: current=8 desired=8 current_rps=79.2 predicted_rps=78.7
+2026/10/18 10:27:20 Collected observed_rps=86.02 successful_throughput=86.02 success=100.0% errors=0.00% p95=0.0ms responding_pods=8/8 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:25 Collected observed_rps=96.17 successful_throughput=96.17 success=100.0% errors=0.00% p95=0.0ms responding_pods=8/8 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:29 RPS=96.2 predicted=93.9 p95=0.0ms throughput=96.2 success=100.0% errors=0.00%
+2026/10/18 10:27:30 Scaling decision: current=8 desired=10 current_rps=96.2 predicted_rps=93.9
+2026/10/18 10:27:30 Collected observed_rps=105.99 successful_throughput=105.99 success=100.0% errors=0.00% p95=0.0ms responding_pods=8/8 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:30 Cooldown active, suppressing scale from 8 to 10
+2026/10/18 10:27:30 Scale action outcome=cooldown_suppressed: 8 -> 10 (desired=10)
+2026/10/18 10:27:35 Collected observed_rps=116.03 successful_throughput=116.03 success=100.0% errors=0.00% p95=0.0ms responding_pods=8/8 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:39 RPS=116.0 predicted=113.5 p95=0.0ms throughput=116.0 success=100.0% errors=0.00%
+2026/10/18 10:27:40 Scaling decision: current=8 desired=12 current_rps=116.0 predicted_rps=113.5
+2026/10/18 10:27:40 Collected observed_rps=126.18 successful_throughput=126.18 success=100.0% errors=0.00% p95=0.0ms responding_pods=8/8 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:40 Scaling deployment demo-app from 8 to 12 replicas
+2026/10/18 10:27:40 Scale action outcome=accepted: 8 -> 12 (desired=12)
+2026/10/18 10:27:42 Collector pod diagnostic: pod=demo-app-5bf7696965-26mxz running unready pre-ready scrape succeeded; pod_ip=10.244.1.83 baseline_at=2026-10-18 10:27:42.002485445 +0000 UTC m=+242.017039152
+2026/10/18 10:27:42 Collector pod diagnostic: pod=demo-app-5bf7696965-6cmzw running unready pre-ready scrape succeeded; pod_ip=10.244.0.36 baseline_at=2026-10-18 10:27:42.003428098 +0000 UTC m=+242.017981800
+2026/10/18 10:27:42 Collector pod diagnostic: pod=demo-app-5bf7696965-hpf67 running unready pre-ready scrape succeeded; pod_ip=10.244.0.37 baseline_at=2026-10-18 10:27:42.004020591 +0000 UTC m=+242.018574295
+2026/10/18 10:27:42 Collector pod diagnostic: pod=demo-app-5bf7696965-r88fl running unready pre-ready scrape succeeded; pod_ip=10.244.2.211 baseline_at=2026-10-18 10:27:42.004726148 +0000 UTC m=+242.019279850
+2026/10/18 10:27:45 Collected observed_rps=135.82 successful_throughput=135.82 success=100.0% errors=0.00% p95=0.0ms responding_pods=8/8 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:49 RPS=135.8 predicted=133.4 p95=0.0ms throughput=135.8 success=100.0% errors=0.00%
+2026/10/18 10:27:50 Collector pod diagnostic: pod=demo-app-5bf7696965-26mxz ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.83 baseline_at=2026-10-18 10:27:42.002485445 +0000 UTC m=+242.017039152 readiness_at=2026-10-18 10:27:45 +0000 UTC
+2026/10/18 10:27:50 Scaling decision: current=12 desired=14 current_rps=135.8 predicted_rps=133.4
+2026/10/18 10:27:50 Collector pod diagnostic: pod=demo-app-5bf7696965-6cmzw ready scrape succeeded using pre-ready baseline; pod_ip=10.244.0.36 baseline_at=2026-10-18 10:27:42.003428098 +0000 UTC m=+242.017981800 readiness_at=2026-10-18 10:27:45 +0000 UTC
+2026/10/18 10:27:50 Collector pod diagnostic: pod=demo-app-5bf7696965-hpf67 ready scrape succeeded using pre-ready baseline; pod_ip=10.244.0.37 baseline_at=2026-10-18 10:27:42.004020591 +0000 UTC m=+242.018574295 readiness_at=2026-10-18 10:27:45 +0000 UTC
+2026/10/18 10:27:50 Collector pod diagnostic: pod=demo-app-5bf7696965-r88fl ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.211 baseline_at=2026-10-18 10:27:42.004726148 +0000 UTC m=+242.019279850 readiness_at=2026-10-18 10:27:45 +0000 UTC
+2026/10/18 10:27:50 Collected observed_rps=146.00 successful_throughput=146.00 success=100.0% errors=0.00% p95=0.0ms responding_pods=12/12 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:50 Cooldown active, suppressing scale from 12 to 14
+2026/10/18 10:27:50 Scale action outcome=cooldown_suppressed: 12 -> 14 (desired=14)
+2026/10/18 10:27:55 Collector pod diagnostic: pod=demo-app-5bf7696965-26mxz ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.83 readiness_at=2026-10-18 10:27:45 +0000 UTC
+2026/10/18 10:27:55 Collector pod diagnostic: pod=demo-app-5bf7696965-6cmzw ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.36 readiness_at=2026-10-18 10:27:45 +0000 UTC
+2026/10/18 10:27:55 Collector pod diagnostic: pod=demo-app-5bf7696965-hpf67 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.37 readiness_at=2026-10-18 10:27:45 +0000 UTC
+2026/10/18 10:27:55 Collector pod diagnostic: pod=demo-app-5bf7696965-r88fl ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.211 readiness_at=2026-10-18 10:27:45 +0000 UTC
+2026/10/18 10:27:55 Collected observed_rps=155.98 successful_throughput=155.98 success=100.0% errors=0.00% p95=0.0ms responding_pods=12/12 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:27:59 RPS=156.0 predicted=153.5 p95=0.0ms throughput=156.0 success=100.0% errors=0.00%
+2026/10/18 10:28:00 Scaling decision: current=12 desired=16 current_rps=156.0 predicted_rps=153.5
+2026/10/18 10:28:00 Collected observed_rps=165.60 successful_throughput=165.60 success=100.0% errors=0.00% p95=0.0ms responding_pods=12/12 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:00 Cooldown active, suppressing scale from 12 to 16
+2026/10/18 10:28:00 Scale action outcome=cooldown_suppressed: 12 -> 16 (desired=16)
+2026/10/18 10:28:05 Collected observed_rps=175.65 successful_throughput=175.65 success=100.0% errors=0.00% p95=0.0ms responding_pods=12/12 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:09 RPS=175.7 predicted=173.2 p95=0.0ms throughput=175.7 success=100.0% errors=0.00%
+2026/10/18 10:28:10 Scaling decision: current=12 desired=18 current_rps=175.7 predicted_rps=173.2
+2026/10/18 10:28:10 Cooldown active, suppressing scale from 12 to 18
+2026/10/18 10:28:10 Scale action outcome=cooldown_suppressed: 12 -> 18 (desired=18)
+2026/10/18 10:28:10 Collected observed_rps=185.96 successful_throughput=185.96 success=100.0% errors=0.00% p95=0.0ms responding_pods=12/12 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:15 Collected observed_rps=195.75 successful_throughput=195.75 success=100.0% errors=0.00% p95=0.0ms responding_pods=12/12 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:19 RPS=195.8 predicted=193.3 p95=0.0ms throughput=195.8 success=100.0% errors=0.00%
+2026/10/18 10:28:20 Scaling decision: current=12 desired=20 current_rps=195.8 predicted_rps=193.3
+2026/10/18 10:28:20 Scaling deployment demo-app from 12 to 20 replicas
+2026/10/18 10:28:20 Collected observed_rps=205.45 successful_throughput=205.45 success=100.0% errors=0.00% p95=0.0ms responding_pods=12/12 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:20 Scale action outcome=accepted: 12 -> 20 (desired=20)
+2026/10/18 10:28:21 Collector pod diagnostic: pod=demo-app-5bf7696965-p4xjc running unready pre-ready scrape succeeded; pod_ip=10.244.0.38 baseline_at=2026-10-18 10:28:21.005432013 +0000 UTC m=+281.021677437
+2026/10/18 10:28:22 Collector pod diagnostic: pod=demo-app-5bf7696965-2n9nx running unready pre-ready scrape succeeded; pod_ip=10.244.2.213 baseline_at=2026-10-18 10:28:22.001595616 +0000 UTC m=+282.017841055
+2026/10/18 10:28:22 Collector pod diagnostic: pod=demo-app-5bf7696965-96kdt running unready pre-ready scrape succeeded; pod_ip=10.244.1.84 baseline_at=2026-10-18 10:28:22.00227841 +0000 UTC m=+282.018523845
+2026/10/18 10:28:22 Collector pod diagnostic: pod=demo-app-5bf7696965-qvnw8 running unready pre-ready scrape succeeded; pod_ip=10.244.0.39 baseline_at=2026-10-18 10:28:22.002940528 +0000 UTC m=+282.019185963
+2026/10/18 10:28:22 Collector pod diagnostic: pod=demo-app-5bf7696965-rgqpp running unready pre-ready scrape succeeded; pod_ip=10.244.2.212 baseline_at=2026-10-18 10:28:22.003429444 +0000 UTC m=+282.019674872
+2026/10/18 10:28:22 Collector pod diagnostic: pod=demo-app-5bf7696965-rvknz running unready pre-ready scrape succeeded; pod_ip=10.244.2.214 baseline_at=2026-10-18 10:28:22.003856348 +0000 UTC m=+282.020101783
+2026/10/18 10:28:22 Collector pod diagnostic: pod=demo-app-5bf7696965-xdz8s running unready pre-ready scrape succeeded; pod_ip=10.244.1.85 baseline_at=2026-10-18 10:28:22.004734179 +0000 UTC m=+282.020979597
+2026/10/18 10:28:22 Collector pod diagnostic: pod=demo-app-5bf7696965-xs8n7 running unready pre-ready scrape succeeded; pod_ip=10.244.1.86 baseline_at=2026-10-18 10:28:22.005357527 +0000 UTC m=+282.021602953
+2026/10/18 10:28:25 Collected observed_rps=215.74 successful_throughput=215.74 success=100.0% errors=0.00% p95=0.0ms responding_pods=12/12 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:29 RPS=215.7 predicted=213.2 p95=0.0ms throughput=215.7 success=100.0% errors=0.00%
+2026/10/18 10:28:30 Collector pod diagnostic: pod=demo-app-5bf7696965-2n9nx ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.213 baseline_at=2026-10-18 10:28:22.001595616 +0000 UTC m=+282.017841055 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:30 Scaling decision: current=20 desired=22 current_rps=215.7 predicted_rps=213.2
+2026/10/18 10:28:30 Collector pod diagnostic: pod=demo-app-5bf7696965-96kdt ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.84 baseline_at=2026-10-18 10:28:22.00227841 +0000 UTC m=+282.018523845 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:30 Collector pod diagnostic: pod=demo-app-5bf7696965-p4xjc ready scrape succeeded using pre-ready baseline; pod_ip=10.244.0.38 baseline_at=2026-10-18 10:28:21.005432013 +0000 UTC m=+281.021677437 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:30 Cooldown active, suppressing scale from 20 to 22
+2026/10/18 10:28:30 Scale action outcome=cooldown_suppressed: 20 -> 22 (desired=22)
+2026/10/18 10:28:30 Collector pod diagnostic: pod=demo-app-5bf7696965-qvnw8 ready scrape succeeded using pre-ready baseline; pod_ip=10.244.0.39 baseline_at=2026-10-18 10:28:22.002940528 +0000 UTC m=+282.019185963 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:30 Collector pod diagnostic: pod=demo-app-5bf7696965-rgqpp ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.212 baseline_at=2026-10-18 10:28:22.003429444 +0000 UTC m=+282.019674872 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:30 Collector pod diagnostic: pod=demo-app-5bf7696965-rvknz ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.214 baseline_at=2026-10-18 10:28:22.003856348 +0000 UTC m=+282.020101783 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:30 Collector pod diagnostic: pod=demo-app-5bf7696965-xdz8s ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.85 baseline_at=2026-10-18 10:28:22.004734179 +0000 UTC m=+282.020979597 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:30 Collector pod diagnostic: pod=demo-app-5bf7696965-xs8n7 ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.86 baseline_at=2026-10-18 10:28:22.005357527 +0000 UTC m=+282.021602953 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:30 Collected observed_rps=225.61 successful_throughput=225.61 success=100.0% errors=0.00% p95=0.0ms responding_pods=20/20 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:35 Collector pod diagnostic: pod=demo-app-5bf7696965-2n9nx ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.213 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:35 Collector pod diagnostic: pod=demo-app-5bf7696965-96kdt ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.84 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:35 Collector pod diagnostic: pod=demo-app-5bf7696965-p4xjc ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.38 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:35 Collector pod diagnostic: pod=demo-app-5bf7696965-qvnw8 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.39 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:35 Collector pod diagnostic: pod=demo-app-5bf7696965-rgqpp ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.212 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:35 Collector pod diagnostic: pod=demo-app-5bf7696965-rvknz ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.214 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:35 Collector pod diagnostic: pod=demo-app-5bf7696965-xdz8s ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.85 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:35 Collector pod diagnostic: pod=demo-app-5bf7696965-xs8n7 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.86 readiness_at=2026-10-18 10:28:25 +0000 UTC
+2026/10/18 10:28:35 Collected observed_rps=235.42 successful_throughput=235.42 success=100.0% errors=0.00% p95=0.0ms responding_pods=20/20 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:39 RPS=235.4 predicted=233.0 p95=0.0ms throughput=235.4 success=100.0% errors=0.00%
+2026/10/18 10:28:40 Scaling decision: current=20 desired=24 current_rps=235.4 predicted_rps=233.0
+2026/10/18 10:28:40 Cooldown active, suppressing scale from 20 to 24
+2026/10/18 10:28:40 Scale action outcome=cooldown_suppressed: 20 -> 24 (desired=24)
+2026/10/18 10:28:40 Collected observed_rps=245.56 successful_throughput=245.56 success=100.0% errors=0.00% p95=0.0ms responding_pods=20/20 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:45 Collected observed_rps=255.34 successful_throughput=255.34 success=100.0% errors=0.00% p95=0.0ms responding_pods=20/20 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:49 RPS=255.3 predicted=252.9 p95=0.0ms throughput=255.3 success=100.0% errors=0.00%
+2026/10/18 10:28:50 Scaling decision: current=20 desired=26 current_rps=255.3 predicted_rps=252.9
+2026/10/18 10:28:50 Cooldown active, suppressing scale from 20 to 26
+2026/10/18 10:28:50 Scale action outcome=cooldown_suppressed: 20 -> 26 (desired=26)
+2026/10/18 10:28:50 Collected observed_rps=265.50 successful_throughput=265.50 success=100.0% errors=0.00% p95=0.0ms responding_pods=20/20 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:55 Collected observed_rps=286.69 successful_throughput=286.69 success=100.0% errors=0.00% p95=0.0ms responding_pods=20/20 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:28:59 RPS=286.7 predicted=281.9 p95=0.0ms throughput=286.7 success=100.0% errors=0.00%
+2026/10/18 10:29:00 Scaling decision: current=20 desired=29 current_rps=286.7 predicted_rps=281.9
+2026/10/18 10:29:00 Scaling deployment demo-app from 20 to 29 replicas
+2026/10/18 10:29:00 Collected observed_rps=295.18 successful_throughput=295.18 success=100.0% errors=0.00% p95=0.0ms responding_pods=20/20 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:00 Scale action outcome=accepted: 20 -> 29 (desired=29)
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-4p8cs running unready pre-ready scrape succeeded; pod_ip=10.244.0.41 baseline_at=2026-10-18 10:29:02.001206799 +0000 UTC m=+322.020263308
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-7ltp4 running unready pre-ready scrape succeeded; pod_ip=10.244.2.216 baseline_at=2026-10-18 10:29:02.002038693 +0000 UTC m=+322.021095203
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-8srtb running unready pre-ready scrape succeeded; pod_ip=10.244.2.217 baseline_at=2026-10-18 10:29:02.002992937 +0000 UTC m=+322.022049448
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-dmq5t running unready pre-ready scrape succeeded; pod_ip=10.244.1.87 baseline_at=2026-10-18 10:29:02.003717379 +0000 UTC m=+322.022773883
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-m97mb running unready pre-ready scrape succeeded; pod_ip=10.244.1.88 baseline_at=2026-10-18 10:29:02.004508983 +0000 UTC m=+322.023565486
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-pkh9z running unready pre-ready scrape succeeded; pod_ip=10.244.1.89 baseline_at=2026-10-18 10:29:02.005059872 +0000 UTC m=+322.024116377
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-sljhs running unready pre-ready scrape succeeded; pod_ip=10.244.2.215 baseline_at=2026-10-18 10:29:02.005869637 +0000 UTC m=+322.024926133
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-vcc65 running unready pre-ready scrape succeeded; pod_ip=10.244.0.42 baseline_at=2026-10-18 10:29:02.006451899 +0000 UTC m=+322.025508388
+2026/10/18 10:29:02 Collector pod diagnostic: pod=demo-app-5bf7696965-xf4h6 running unready pre-ready scrape succeeded; pod_ip=10.244.0.40 baseline_at=2026-10-18 10:29:02.007049993 +0000 UTC m=+322.026106488
+2026/10/18 10:29:05 Collected observed_rps=286.81 successful_throughput=286.81 success=100.0% errors=0.00% p95=0.0ms responding_pods=20/20 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:09 RPS=286.8 predicted=288.0 p95=0.0ms throughput=286.8 success=100.0% errors=0.00%
+2026/10/18 10:29:10 Scaling decision: current=29 desired=29 current_rps=286.8 predicted_rps=288.0
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-4p8cs ready scrape succeeded using pre-ready baseline; pod_ip=10.244.0.41 baseline_at=2026-10-18 10:29:02.001206799 +0000 UTC m=+322.020263308 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-7ltp4 ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.216 baseline_at=2026-10-18 10:29:02.002038693 +0000 UTC m=+322.021095203 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-8srtb ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.217 baseline_at=2026-10-18 10:29:02.002992937 +0000 UTC m=+322.022049448 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-dmq5t ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.87 baseline_at=2026-10-18 10:29:02.003717379 +0000 UTC m=+322.022773883 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-m97mb ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.88 baseline_at=2026-10-18 10:29:02.004508983 +0000 UTC m=+322.023565486 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-pkh9z ready scrape succeeded using pre-ready baseline; pod_ip=10.244.1.89 baseline_at=2026-10-18 10:29:02.005059872 +0000 UTC m=+322.024116377 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-sljhs ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.215 baseline_at=2026-10-18 10:29:02.005869637 +0000 UTC m=+322.024926133 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-vcc65 ready scrape succeeded using pre-ready baseline; pod_ip=10.244.0.42 baseline_at=2026-10-18 10:29:02.006451899 +0000 UTC m=+322.025508388 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collector pod diagnostic: pod=demo-app-5bf7696965-xf4h6 ready scrape succeeded using pre-ready baseline; pod_ip=10.244.0.40 baseline_at=2026-10-18 10:29:02.007049993 +0000 UTC m=+322.026106488 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:10 Collected observed_rps=279.44 successful_throughput=279.44 success=100.0% errors=0.00% p95=0.0ms responding_pods=29/29 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-4p8cs ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.41 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-7ltp4 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.216 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-8srtb ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.217 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-dmq5t ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.87 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-m97mb ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.88 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-pkh9z ready scrape succeeded without pre-ready baseline; pod_ip=10.244.1.89 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-sljhs ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.215 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-vcc65 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.42 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collector pod diagnostic: pod=demo-app-5bf7696965-xf4h6 ready scrape succeeded without pre-ready baseline; pod_ip=10.244.0.40 readiness_at=2026-10-18 10:29:05 +0000 UTC
+2026/10/18 10:29:15 Collected observed_rps=271.14 successful_throughput=271.14 success=100.0% errors=0.00% p95=0.0ms responding_pods=29/29 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:19 RPS=271.1 predicted=273.1 p95=0.0ms throughput=271.1 success=100.0% errors=0.00%
+2026/10/18 10:29:20 Scaling decision: current=29 desired=28 current_rps=271.1 predicted_rps=273.1
+2026/10/18 10:29:20 Cooldown active, suppressing scale from 29 to 28
+2026/10/18 10:29:20 Scale action outcome=cooldown_suppressed: 29 -> 28 (desired=28)
+2026/10/18 10:29:20 Collected observed_rps=262.86 successful_throughput=262.86 success=100.0% errors=0.00% p95=0.0ms responding_pods=29/29 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:25 Collected observed_rps=255.42 successful_throughput=255.42 success=100.0% errors=0.00% p95=0.0ms responding_pods=29/29 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:29 RPS=255.4 predicted=257.3 p95=0.0ms throughput=255.4 success=100.0% errors=0.00%
+2026/10/18 10:29:30 Scaling decision: current=29 desired=26 current_rps=255.4 predicted_rps=257.3
+2026/10/18 10:29:30 Cooldown active, suppressing scale from 29 to 26
+2026/10/18 10:29:30 Scale action outcome=cooldown_suppressed: 29 -> 26 (desired=26)
+2026/10/18 10:29:30 Collected observed_rps=247.17 successful_throughput=247.17 success=100.0% errors=0.00% p95=0.0ms responding_pods=29/29 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:35 Collected observed_rps=239.01 successful_throughput=239.01 success=100.0% errors=0.00% p95=0.0ms responding_pods=29/29 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:39 RPS=239.0 predicted=241.0 p95=0.0ms throughput=239.0 success=100.0% errors=0.00%
+2026/10/18 10:29:40 Collected observed_rps=231.37 successful_throughput=231.37 success=100.0% errors=0.00% p95=0.0ms responding_pods=29/29 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:40 Scaling decision: current=29 desired=24 current_rps=239.0 predicted_rps=241.0
+2026/10/18 10:29:40 Scaling deployment demo-app from 29 to 24 replicas
+2026/10/18 10:29:40 Scale action outcome=accepted: 29 -> 24 (desired=24)
+2026/10/18 10:29:45 Collected observed_rps=223.26 successful_throughput=223.26 success=100.0% errors=0.00% p95=0.0ms responding_pods=24/24 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:49 RPS=223.3 predicted=225.3 p95=0.0ms throughput=223.3 success=100.0% errors=0.00%
+2026/10/18 10:29:49 Scaling decision: current=24 desired=23 current_rps=223.3 predicted_rps=225.3
+2026/10/18 10:29:50 Cooldown active, suppressing scale from 24 to 23
+2026/10/18 10:29:50 Scale action outcome=cooldown_suppressed: 24 -> 23 (desired=23)
+2026/10/18 10:29:50 Collected observed_rps=215.00 successful_throughput=215.00 success=100.0% errors=0.00% p95=0.0ms responding_pods=24/24 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:55 Collected observed_rps=207.34 successful_throughput=207.34 success=100.0% errors=0.00% p95=0.0ms responding_pods=24/24 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:29:59 RPS=207.3 predicted=209.3 p95=0.0ms throughput=207.3 success=100.0% errors=0.00%
+2026/10/18 10:29:59 Scaling decision: current=24 desired=21 current_rps=207.3 predicted_rps=209.3
+2026/10/18 10:29:59 Cooldown active, suppressing scale from 24 to 21
+2026/10/18 10:29:59 Scale action outcome=cooldown_suppressed: 24 -> 21 (desired=21)
+2026/10/18 10:30:00 Collected observed_rps=199.68 successful_throughput=199.68 success=100.0% errors=0.00% p95=0.0ms responding_pods=24/24 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:05 Collected observed_rps=191.18 successful_throughput=191.18 success=100.0% errors=0.00% p95=0.0ms responding_pods=24/24 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:09 RPS=191.2 predicted=193.3 p95=0.0ms throughput=191.2 success=100.0% errors=0.00%
+2026/10/18 10:30:10 Scaling decision: current=24 desired=20 current_rps=191.2 predicted_rps=193.3
+2026/10/18 10:30:10 Cooldown active, suppressing scale from 24 to 20
+2026/10/18 10:30:10 Scale action outcome=cooldown_suppressed: 24 -> 20 (desired=20)
+2026/10/18 10:30:10 Collected observed_rps=183.53 successful_throughput=183.53 success=100.0% errors=0.00% p95=0.0ms responding_pods=24/24 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:15 Collected observed_rps=175.50 successful_throughput=175.50 success=100.0% errors=0.00% p95=0.0ms responding_pods=24/24 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:19 RPS=175.5 predicted=177.5 p95=0.0ms throughput=175.5 success=100.0% errors=0.00%
+2026/10/18 10:30:19 Scaling decision: current=24 desired=18 current_rps=175.5 predicted_rps=177.5
+2026/10/18 10:30:20 Scaling deployment demo-app from 24 to 18 replicas
+2026/10/18 10:30:20 Collected observed_rps=167.56 successful_throughput=167.56 success=100.0% errors=0.00% p95=0.0ms responding_pods=24/24 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:20 Scale action outcome=accepted: 24 -> 18 (desired=18)
+2026/10/18 10:30:24 Collected observed_rps=159.42 successful_throughput=159.42 success=100.0% errors=0.00% p95=0.0ms responding_pods=18/18 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:29 RPS=159.4 predicted=161.4 p95=0.0ms throughput=159.4 success=100.0% errors=0.00%
+2026/10/18 10:30:29 Scaling decision: current=18 desired=16 current_rps=159.4 predicted_rps=161.4
+2026/10/18 10:30:29 Cooldown active, suppressing scale from 18 to 16
+2026/10/18 10:30:29 Scale action outcome=cooldown_suppressed: 18 -> 16 (desired=16)
+2026/10/18 10:30:30 Collected observed_rps=151.57 successful_throughput=151.57 success=100.0% errors=0.00% p95=0.0ms responding_pods=18/18 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:34 Collected observed_rps=90.01 successful_throughput=90.01 success=100.0% errors=0.00% p95=0.0ms responding_pods=18/18 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:39 RPS=90.0 predicted=102.7 p95=0.0ms throughput=90.0 success=100.0% errors=0.00%
+2026/10/18 10:30:39 Scaling decision: current=18 desired=10 current_rps=90.0 predicted_rps=102.7
+2026/10/18 10:30:39 Cooldown active, suppressing scale from 18 to 10
+2026/10/18 10:30:39 Scale action outcome=cooldown_suppressed: 18 -> 10 (desired=10)
+2026/10/18 10:30:40 Collected observed_rps=41.39 successful_throughput=41.39 success=100.0% errors=0.00% p95=0.0ms responding_pods=18/18 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:44 Collected observed_rps=44.82 successful_throughput=44.82 success=100.0% errors=0.00% p95=0.0ms responding_pods=18/18 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:49 RPS=44.8 predicted=46.1 p95=0.0ms throughput=44.8 success=100.0% errors=0.00%
+2026/10/18 10:30:49 Scaling decision: current=18 desired=5 current_rps=44.8 predicted_rps=46.1
+2026/10/18 10:30:49 Cooldown active, suppressing scale from 18 to 5
+2026/10/18 10:30:49 Scale action outcome=cooldown_suppressed: 18 -> 5 (desired=5)
+2026/10/18 10:30:49 Collected observed_rps=47.81 successful_throughput=47.81 success=100.0% errors=0.00% p95=0.0ms responding_pods=18/18 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:54 Collected observed_rps=50.59 successful_throughput=50.59 success=100.0% errors=0.00% p95=0.0ms responding_pods=18/18 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:30:59 RPS=50.6 predicted=49.9 p95=0.0ms throughput=50.6 success=100.0% errors=0.00%
+2026/10/18 10:30:59 Scaling decision: current=18 desired=6 current_rps=50.6 predicted_rps=49.9
+2026/10/18 10:30:59 Scaling deployment demo-app from 18 to 6 replicas
+2026/10/18 10:30:59 Collected observed_rps=53.79 successful_throughput=53.79 success=100.0% errors=0.00% p95=0.0ms responding_pods=18/18 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:00 Scale action outcome=accepted: 18 -> 6 (desired=6)
+2026/10/18 10:31:04 Collected observed_rps=56.01 successful_throughput=56.01 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:09 RPS=56.0 predicted=55.4 p95=0.0ms throughput=56.0 success=100.0% errors=0.00%
+2026/10/18 10:31:09 Scaling decision: current=6 desired=6 current_rps=56.0 predicted_rps=55.4
+2026/10/18 10:31:09 Collected observed_rps=59.63 successful_throughput=59.63 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:14 Collected observed_rps=62.58 successful_throughput=62.58 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:19 RPS=62.6 predicted=61.8 p95=0.0ms throughput=62.6 success=100.0% errors=0.00%
+2026/10/18 10:31:19 Scaling decision: current=6 desired=7 current_rps=62.6 predicted_rps=61.8
+2026/10/18 10:31:19 Collected observed_rps=65.42 successful_throughput=65.42 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:19 Cooldown active, suppressing scale from 6 to 7
+2026/10/18 10:31:19 Scale action outcome=cooldown_suppressed: 6 -> 7 (desired=7)
+2026/10/18 10:31:24 Collected observed_rps=53.16 successful_throughput=53.16 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:29 RPS=53.2 predicted=55.5 p95=0.0ms throughput=53.2 success=100.0% errors=0.00%
+2026/10/18 10:31:29 Scaling decision: current=6 desired=6 current_rps=53.2 predicted_rps=55.5
+2026/10/18 10:31:29 Collected observed_rps=41.42 successful_throughput=41.42 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:34 Collected observed_rps=44.77 successful_throughput=44.77 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:39 RPS=44.8 predicted=44.7 p95=0.0ms throughput=44.8 success=100.0% errors=0.00%
+2026/10/18 10:31:39 Collected observed_rps=47.61 successful_throughput=47.61 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:39 Scaling decision: current=6 desired=5 current_rps=44.8 predicted_rps=44.7
+2026/10/18 10:31:39 Scaling deployment demo-app from 6 to 5 replicas
+2026/10/18 10:31:40 Scale action outcome=accepted: 6 -> 5 (desired=5)
+2026/10/18 10:31:44 Collected observed_rps=50.61 successful_throughput=50.61 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:49 RPS=50.6 predicted=49.9 p95=0.0ms throughput=50.6 success=100.0% errors=0.00%
+2026/10/18 10:31:49 Collected observed_rps=53.59 successful_throughput=53.59 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:49 Scaling decision: current=5 desired=6 current_rps=50.6 predicted_rps=49.9
+2026/10/18 10:31:49 Cooldown active, suppressing scale from 5 to 6
+2026/10/18 10:31:49 Scale action outcome=cooldown_suppressed: 5 -> 6 (desired=6)
+2026/10/18 10:31:54 Collected observed_rps=56.61 successful_throughput=56.61 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:59 RPS=56.6 predicted=55.9 p95=0.0ms throughput=56.6 success=100.0% errors=0.00%
+2026/10/18 10:31:59 Scaling decision: current=5 desired=6 current_rps=56.6 predicted_rps=55.9
+2026/10/18 10:31:59 Collected observed_rps=59.58 successful_throughput=59.58 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:31:59 Cooldown active, suppressing scale from 5 to 6
+2026/10/18 10:31:59 Scale action outcome=cooldown_suppressed: 5 -> 6 (desired=6)
+2026/10/18 10:32:04 Collected observed_rps=62.60 successful_throughput=62.60 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:09 RPS=62.6 predicted=61.8 p95=0.0ms throughput=62.6 success=100.0% errors=0.00%
+2026/10/18 10:32:09 Collected observed_rps=65.21 successful_throughput=65.21 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:09 Scaling decision: current=5 desired=7 current_rps=62.6 predicted_rps=61.8
+2026/10/18 10:32:09 Cooldown active, suppressing scale from 5 to 7
+2026/10/18 10:32:09 Scale action outcome=cooldown_suppressed: 5 -> 7 (desired=7)
+2026/10/18 10:32:14 Collected observed_rps=53.79 successful_throughput=53.79 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:19 RPS=53.8 predicted=55.9 p95=0.0ms throughput=53.8 success=100.0% errors=0.00%
+2026/10/18 10:32:19 Scaling decision: current=5 desired=6 current_rps=53.8 predicted_rps=55.9
+2026/10/18 10:32:19 Collected observed_rps=41.39 successful_throughput=41.39 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:19 Scaling deployment demo-app from 5 to 6 replicas
+2026/10/18 10:32:20 Scale action outcome=accepted: 5 -> 6 (desired=6)
+2026/10/18 10:32:20 Collector pod diagnostic: pod=demo-app-5bf7696965-cgd9f running unready pre-ready scrape succeeded; pod_ip=10.244.2.218 baseline_at=2026-10-18 10:32:20.985472256 +0000 UTC m=+521.015756626
+2026/10/18 10:32:24 Collected observed_rps=44.62 successful_throughput=44.62 success=100.0% errors=0.00% p95=0.0ms responding_pods=5/5 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:29 RPS=44.6 predicted=44.6 p95=0.0ms throughput=44.6 success=100.0% errors=0.00%
+2026/10/18 10:32:29 Collector pod diagnostic: pod=demo-app-5bf7696965-cgd9f ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.218 baseline_at=2026-10-18 10:32:20.985472256 +0000 UTC m=+521.015756626 readiness_at=2026-10-18 10:32:25 +0000 UTC
+2026/10/18 10:32:29 Scaling decision: current=6 desired=5 current_rps=44.6 predicted_rps=44.6
+2026/10/18 10:32:29 Collected observed_rps=47.58 successful_throughput=47.58 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:29 Cooldown active, suppressing scale from 6 to 5
+2026/10/18 10:32:29 Scale action outcome=cooldown_suppressed: 6 -> 5 (desired=5)
+2026/10/18 10:32:34 Collector pod diagnostic: pod=demo-app-5bf7696965-cgd9f ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.218 readiness_at=2026-10-18 10:32:25 +0000 UTC
+2026/10/18 10:32:34 Collected observed_rps=50.41 successful_throughput=50.41 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:39 RPS=50.4 predicted=49.7 p95=0.0ms throughput=50.4 success=100.0% errors=0.00%
+2026/10/18 10:32:39 Scaling decision: current=6 desired=6 current_rps=50.4 predicted_rps=49.7
+2026/10/18 10:32:39 Collected observed_rps=53.60 successful_throughput=53.60 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:44 Collected observed_rps=56.60 successful_throughput=56.60 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:49 RPS=56.6 predicted=55.8 p95=0.0ms throughput=56.6 success=100.0% errors=0.00%
+2026/10/18 10:32:49 Scaling decision: current=6 desired=6 current_rps=56.6 predicted_rps=55.8
+2026/10/18 10:32:49 Collected observed_rps=59.60 successful_throughput=59.60 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:54 Collected observed_rps=62.39 successful_throughput=62.39 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:59 RPS=62.4 predicted=61.7 p95=0.0ms throughput=62.4 success=100.0% errors=0.00%
+2026/10/18 10:32:59 Scaling decision: current=6 desired=7 current_rps=62.4 predicted_rps=61.7
+2026/10/18 10:32:59 Collected observed_rps=65.39 successful_throughput=65.39 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:32:59 Scaling deployment demo-app from 6 to 7 replicas
+2026/10/18 10:32:59 Scale action outcome=accepted: 6 -> 7 (desired=7)
+2026/10/18 10:33:01 Collector pod diagnostic: pod=demo-app-5bf7696965-65nvm running unready pre-ready scrape succeeded; pod_ip=10.244.2.219 baseline_at=2026-10-18 10:33:01.982570321 +0000 UTC m=+562.016167082
+2026/10/18 10:33:04 Collected observed_rps=35.00 successful_throughput=35.00 success=100.0% errors=0.00% p95=0.0ms responding_pods=6/6 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:33:09 RPS=35.0 predicted=40.9 p95=0.0ms throughput=35.0 success=100.0% errors=0.00%
+2026/10/18 10:33:09 Collector pod diagnostic: pod=demo-app-5bf7696965-65nvm ready scrape succeeded using pre-ready baseline; pod_ip=10.244.2.219 baseline_at=2026-10-18 10:33:01.982570321 +0000 UTC m=+562.016167082 readiness_at=2026-10-18 10:33:05 +0000 UTC
+2026/10/18 10:33:09 Scaling decision: current=7 desired=4 current_rps=35.0 predicted_rps=40.9
+2026/10/18 10:33:09 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=7/7 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:33:09 Cooldown active, suppressing scale from 7 to 4
+2026/10/18 10:33:09 Scale action outcome=cooldown_suppressed: 7 -> 4 (desired=4)
+2026/10/18 10:33:14 Collector pod diagnostic: pod=demo-app-5bf7696965-65nvm ready scrape succeeded without pre-ready baseline; pod_ip=10.244.2.219 readiness_at=2026-10-18 10:33:05 +0000 UTC
+2026/10/18 10:33:14 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=7/7 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:33:19 RPS=0.0 predicted=3.8 p95=0.0ms throughput=0.0 success=0.0% errors=0.00%
+2026/10/18 10:33:19 Scaling decision: current=7 desired=1 current_rps=0.0 predicted_rps=3.8
+2026/10/18 10:33:19 Collected observed_rps=0.00 successful_throughput=0.00 success=0.0% errors=0.00% p95=0.0ms responding_pods=7/7 rate_invalid_pods=0 complete=true missing=[] rate_invalid=[]
+2026/10/18 10:33:19 Cooldown active, suppressing scale from 7 to 1
+2026/10/18 10:33:19 Scale action outcome=cooldown_suppressed: 7 -> 1 (desired=1)

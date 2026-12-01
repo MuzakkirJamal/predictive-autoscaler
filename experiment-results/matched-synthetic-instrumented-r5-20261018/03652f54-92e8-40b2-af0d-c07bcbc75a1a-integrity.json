@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "run_id": "03652f54-92e8-40b2-af0d-c07bcbc75a1a",
+  "artifact_sha256": {
+    "03652f54-92e8-40b2-af0d-c07bcbc75a1a-loadgen.log": "e9e558aefe739101baecbf1948441a4651f778963e8b757297a0dadec8479679",
+    "03652f54-92e8-40b2-af0d-c07bcbc75a1a-scaler.log": "8e612e6682601380e181ae775278e2e7ab76d0d9ad61eee3cf6fe35ccabaf255",
+    "03652f54-92e8-40b2-af0d-c07bcbc75a1a-scaler.jsonl": "0788dda80b813ff905dd4729c1724cb95b8a0b03acfce48260c684e748489153",
+    "03652f54-92e8-40b2-af0d-c07bcbc75a1a-manifest.json": "686b8f5895e54c134943d678c4ad7af4584e8d23f1e596f063e91e6e9098bee7",
+    "03652f54-92e8-40b2-af0d-c07bcbc75a1a-loadgen.jsonl": "9d407115cb964d4deb6b3b39b12df8ffebb05fe5bdbbf14e18388b37104ea00d",
+    "03652f54-92e8-40b2-af0d-c07bcbc75a1a-summary.json": "c2dbd65df2866669e95474c8283c8bc177b3db2ee1baeb7b93951d5d7cf288c1",
+    "03652f54-92e8-40b2-af0d-c07bcbc75a1a-run.json": "c621059c152028fe16ab4905d576522872f1d6b97ab8167ac7339bdad60cef34"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "trace": "synthetic",
+  "repetitions": 1,
+  "run_order_seed": 20261021,
+  "planned_runs": 1,
+  "recorded_runs": 1,
+  "not_attempted_runs": 0,
+  "eligible_runs": 0,
+  "rejected_runs": 1,
+  "prior_runner_failures": [],
+  "runs": [
+    {
+      "run_id": "91d5ee7e-fe3c-401e-9e63-57838a3226c3",
+      "repetition": 1,
+      "controller": "Adaptive Hybrid",
+      "feedback_weight": 0.3,
+      "status": "artifact_collection_incomplete",
+      "eligible_for_comparison": false,
+      "expected_measurement_snapshot_count": null,
+      "observed_snapshot_count": 0,
+      "complete_snapshot_count": 0,
+      "complete_fraction_of_expected": null,
+      "manifest_status": null,
+      "artifact_errors": [
+        "Failed to read /var/lib/predictive-autoscaler/experiment.91d5ee7e-fe3c-401e-9e63-57838a3226c3.jsonl from the PVC reader pod.",
+        "Failed to read /var/lib/predictive-autoscaler/experiment.91d5ee7e-fe3c-401e-9e63-57838a3226c3.jsonl.manifest.json from the PVC reader pod.",
+        "Failed to read /var/lib/predictive-autoscaler/loadgen.91d5ee7e-fe3c-401e-9e63-57838a3226c3.jsonl from the PVC reader pod.",
+        "Required artifact is missing: 91d5ee7e-fe3c-401e-9e63-57838a3226c3-manifest.json.",
+        "Required artifact is missing: 91d5ee7e-fe3c-401e-9e63-57838a3226c3-scaler.jsonl.",
+        "Required artifact is missing: 91d5ee7e-fe3c-401e-9e63-57838a3226c3-loadgen.jsonl.",
+        "Expected exactly one measurement_start and measurement_end event plus load-generator records.",
+        "Unable to determine expected measurement snapshots from monotonic measurement events and the manifest scaling interval.",
+        "Scaler JSONL contains no measurement snapshots."
+      ],
+      "rejection_reason": "status=artifact_collection_incomplete; manifest_status=missing; settlement_status=settled; complete_fraction_of_expected=; artifact_errors=Failed to read /var/lib/predictive-autoscaler/experiment.91d5ee7e-fe3c-401e-9e63-57838a3226c3.jsonl from the PVC reader pod.; Failed to read /var/lib/predictive-autoscaler/experiment.91d5ee7e-fe3c-401e-9e63-57838a3226c3.jsonl.manifest.json from the PVC reader pod.; Failed to read /var/lib/predictive-autoscaler/loadgen.91d5ee7e-fe3c-401e-9e63-57838a3226c3.jsonl from the PVC reader pod.; Required artifact is missing: 91d5ee7e-fe3c-401e-9e63-57838a3226c3-manifest.json.; Required artifact is missing: 91d5ee7e-fe3c-401e-9e63-57838a3226c3-scaler.jsonl.; Required artifact is missing: 91d5ee7e-fe3c-401e-9e63-57838a3226c3-loadgen.jsonl.; Expected exactly one measurement_start and measurement_end event plus load-generator records.; Unable to determine expected measurement snapshots from monotonic measurement events and the manifest scaling interval.; Scaler JSONL contains no measurement snapshots.."
+    }
+  ]
+}

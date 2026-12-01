@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "trace": "synthetic",
+  "repetitions": 1,
+  "run_order_seed": 20261018,
+  "planned_runs": 1,
+  "recorded_runs": 1,
+  "not_attempted_runs": 0,
+  "eligible_runs": 0,
+  "rejected_runs": 1,
+  "prior_runner_failures": [],
+  "runs": [
+    {
+      "run_id": "03483335-b7af-43e8-9417-de16da86793e",
+      "repetition": 1,
+      "controller": "Adaptive Hybrid",
+      "feedback_weight": 0.3,
+      "status": "experiment_incomplete",
+      "eligible_for_comparison": false,
+      "expected_measurement_snapshot_count": 51,
+      "observed_snapshot_count": 51,
+      "complete_snapshot_count": 43,
+      "complete_fraction_of_expected": 0.8431372549019608,
+      "manifest_status": "incomplete",
+      "artifact_errors": [],
+      "rejection_reason": "status=experiment_incomplete; manifest_status=incomplete; settlement_status=settled; complete_fraction_of_expected=0.843137254901961; artifact_errors=."
+    }
+  ]
+}

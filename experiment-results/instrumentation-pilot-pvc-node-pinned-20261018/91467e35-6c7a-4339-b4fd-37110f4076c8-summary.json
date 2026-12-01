@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "run_id": "91467e35-6c7a-4339-b4fd-37110f4076c8",
+  "artifact_integrity": "verified",
+  "measurement_completeness_policy": "Retain every raw snapshot; use only window_complete=true snapshots in derived metrics; report expected and observed windows, plus scale-up/scale-down completeness and missing-pod/rate-baseline causes. Require at least 80% of expected measurement snapshots complete for cross-controller comparison.",
+  "snapshot_count": 50,
+  "expected_measurement_snapshot_count": 50,
+  "complete_snapshot_count": 50,
+  "incomplete_snapshot_count": 0,
+  "complete_snapshot_fraction": 1.0,
+  "minimum_complete_snapshot_fraction": 0.8,
+  "eligible_for_comparison": true,
+  "snapshots_with_missing_pods": 0,
+  "snapshots_with_rate_invalid_pods": 0,
+  "rate_invalid_reason_counts": {},
+  "snapshots_with_unready_replicas": 0,
+  "snapshots_actual_differs_from_controller_target": 41,
+  "scale_up_completeness": {
+    "snapshot_count": 17,
+    "complete_snapshot_count": 17,
+    "incomplete_snapshot_count": 0,
+    "snapshots_with_missing_pods": 0,
+    "snapshots_with_rate_invalid_pods": 0,
+    "missing_pod_scrape_failures": 0,
+    "invalid_rate_baseline_pods": 0,
+    "rate_invalid_reason_counts": {},
+    "replica_states": [
+      {
+        "timestamp": "2026-10-18T05:20:56.689733691Z",
+        "desired": 28,
+        "actual": 20,
+        "ready": 20
+      },
+      {
+        "timestamp": "2026-10-18T05:18:56.696749229Z",
+        "desired": 8,
+        "actual": 6,
+        "ready": 6
+      },
+      {
+        "timestamp": "2026-10-18T05:18:16.699488317Z",
+        "desired": 6,
+        "actual": 4,
+        "ready": 4
+      },
+      {
+        "timestamp": "2026-10-18T05:17:46.701380713Z",
+        "desired": 5,
+        "actual": 4,
+        "ready": 4
+      },
+      {
+        "timestamp": "2026-10-18T05:17:36.701548518Z",
+        "desired": 4,
+        "actual": 3,
+        "ready": 3
+      },
+      {
+        "timestamp": "2026-10-18T05:20:26.691703152Z",
+        "desired": 22,
+        "actual": 20,
+        "ready": 20
+      },
+      {
+        "timestamp": "2026-10-18T05:20:16.693895677Z",
+        "desired": 20,
+        "actual": 12,
+        "ready": 12
+      },
+      {
+        "timestamp": "2026-10-18T05:23:56.681738719Z",
+        "desired": 6,
+        "actual": 5,
+        "ready": 5
+      },
+      {
+        "timestamp": "2026-10-18T05:19:06.696810019Z",
+        "desired": 8,
+        "actual": 8,
+        "ready": 8
+      },
+      {
+        "timestamp": "2026-10-18T05:18:26.698661358Z",
+        "desired": 6,
+        "actual": 6,
+        "ready": 6
+      },
+      {
+        "timestamp": "2026-10-18T05:16:56.703021014Z",
+        "desired": 3,
+        "actual": 2,
+        "ready": 2
+      },
+      {
+        "timestamp": "2026-10-18T05:21:06.68979593Z",
+        "desired": 29,
+        "actual": 28,
+        "ready": 28
+      },
+      {
+        "timestamp": "2026-10-18T05:24:06.681611143Z",
+        "desired": 7,
+        "actual": 6,
+        "ready": 6
+      },
+      {
+        "timestamp": "2026-10-18T05:21:16.690630959Z",
+        "desired": 28,
+        "actual": 28,
+        "ready": 28
+      },
+      {
+        "timestamp": "2026-10-18T05:19:46.696282696Z",
+        "desired": 14,
+        "actual": 12,
+        "ready": 12
+      },
+      {
+        "timestamp": "2026-10-18T05:17:06.702871158Z",
+        "desired": 3,
+        "actual": 3,
+        "ready": 3
+      },
+      {
+        "timestamp": "2026-10-18T05:19:36.695840392Z",
+        "desired": 12,
+        "actual": 8,
+        "ready": 8
+      }
+    ]
+  },
+  "scale_down_completeness": {
+    "snapshot_count": 8,
+    "complete_snapshot_count": 8,
+    "incomplete_snapshot_count": 0,
+    "snapshots_with_missing_pods": 0,
+    "snapshots_with_rate_invalid_pods": 0,
+    "missing_pod_scrape_failures": 0,
+    "invalid_rate_baseline_pods": 0,
+    "rate_invalid_reason_counts": {},
+    "replica_states": [
+      {
+        "timestamp": "2026-10-18T05:21:36.688523069Z",
+        "desired": 25,
+        "actual": 28,
+        "ready": 28
+      },
+      {
+        "timestamp": "2026-10-18T05:23:06.683623753Z",
+        "desired": 6,
+        "actual": 5,
+        "ready": 5
+      },
+      {
+        "timestamp": "2026-10-18T05:21:46.688988575Z",
+        "desired": 23,
+        "actual": 25,
+        "ready": 25
+      },
+      {
+        "timestamp": "2026-10-18T05:22:56.683554576Z",
+        "desired": 5,
+        "actual": 18,
+        "ready": 18
+      },
+      {
+        "timestamp": "2026-10-18T05:22:26.685913357Z",
+        "desired": 17,
+        "actual": 18,
+        "ready": 18
+      },
+      {
+        "timestamp": "2026-10-18T05:22:16.68738829Z",
+        "desired": 18,
+        "actual": 25,
+        "ready": 25
+      },
+      {
+        "timestamp": "2026-10-18T05:24:36.679407143Z",
+        "desired": 5,
+        "actual": 6,
+        "ready": 6
+      },
+      {
+        "timestamp": "2026-10-18T05:24:46.680288051Z",
+        "desired": 6,
+        "actual": 5,
+        "ready": 5
+      }
+    ]
+  },
+  "load_generator_steps": 100,
+  "load_generator_timing": {
+    "summed_monotonic_step_duration_seconds": 500.13410945499993,
+    "wall_timestamp_span_seconds": 501.1401264,
+    "timestamp_minus_monotonic_duration_seconds": 1.0060169450000558
+  },
+  "successful_requests": 55355,
+  "failed_requests": 4,
+  "timed_out_requests": 0,
+  "measurement_start_replicas": {
+    "desired": 2,
+    "actual": 2,
+    "ready": 2
+  },
+  "manifest_status": "completed",
+  "settlement": {
+    "status": "settled",
+    "pending_scale_actions": 0,
+    "pending_readiness": 0,
+    "error": null
+  },
+  "expected_snapshot_count_method": "floor((measurement_end.elapsed_ms - measurement_start.elapsed_ms) / scaling_interval_ms) + 1; elapsed values use the scaler process monotonic clock",
+  "artifact_errors": [],
+  "artifact_sha256": {
+    "91467e35-6c7a-4339-b4fd-37110f4076c8-manifest.json": "5a3c5542952417f7ca1febea03115c6e080dd735772b719307a65249b0cf058b",
+    "91467e35-6c7a-4339-b4fd-37110f4076c8-scaler.jsonl": "27abfe18faecff9e7bddcc99ddb926b32384a5d298770a9709a53e8ded96fdfa",
+    "91467e35-6c7a-4339-b4fd-37110f4076c8-loadgen.jsonl": "3aea3cec08305eb9132f5c936e8220d1ab1bce818795a090b265a864430a9681"
+  },
+  "artifacts": [
+    "91467e35-6c7a-4339-b4fd-37110f4076c8-manifest.json",
+    "91467e35-6c7a-4339-b4fd-37110f4076c8-scaler.jsonl",
+    "91467e35-6c7a-4339-b4fd-37110f4076c8-loadgen.jsonl",
+    "91467e35-6c7a-4339-b4fd-37110f4076c8-run.json"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "run_id": "5763c940-8791-4fb1-b679-d6547df7ef19",
+  "kind": "pre-campaign-runner-validation",
+  "controller": "Custom Reactive Baseline (last value)",
+  "feedback_weight": null,
+  "status": "runner_summary_failed",
+  "eligible_for_comparison": false,
+  "reason": "The load completed and raw manifest/scaler/load-generator artifacts were recovered, but summary generation failed while sorting JSON timestamps in PowerShell. This tooling attempt is excluded from the 21-run campaign; artifacts are preserved for audit.",
+  "expected_measurement_snapshot_count": 50,
+  "observed_snapshot_count": 50,
+  "complete_snapshot_count": 41,
+  "complete_fraction_of_expected": 0.82,
+  "artifacts": {
+    "5763c940-8791-4fb1-b679-d6547df7ef19-loadgen.log": "380f493cf55d1ce9319b660914d1a3aa554c670a701c9c358c859340d8ae15b9",
+    "5763c940-8791-4fb1-b679-d6547df7ef19-loadgen.jsonl": "b8bd9182954ccccb1329c6b4c0d027010cdf8399a1ced582cc3050167347490f",
+    "5763c940-8791-4fb1-b679-d6547df7ef19-scaler.jsonl": "673f6edbb569618140c0ac76faff1e638ea180443a7ff88130c74db0ca6ff512",
+    "5763c940-8791-4fb1-b679-d6547df7ef19-manifest.json": "591c54d75799a69721919d737ad15e48371962911e02385469d4c3825bb38367",
+    "5763c940-8791-4fb1-b679-d6547df7ef19-scaler.log": "2e6f0293437987c5d2a27b8b86e5bdd76aaa3eaf16a5a738232f6c7472acdd8a"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "run_id": "662eb68e-2d8a-4e11-b9e5-3193cd987e70",
+  "controller": "Adaptive Hybrid Controller",
+  "trace_name": "synthetic",
+  "trace_version": "builtin-v1",
+  "trace_hash": "a931ec0aebe6d134bffd71ccbb53f9b91ff4af8803aef3bd67b80c51adbae085",
+  "configuration": {
+    "collection_interval": "5s",
+    "cost_per_replica_hour_usd": "0.05",
+    "deployment_name": "demo-app",
+    "experiment_log_path": "/var/lib/predictive-autoscaler/experiment.jsonl",
+    "history_size": "60",
+    "hybrid_feedback_weight": "0.3",
+    "hybrid_mode": "true",
+    "initial_replicas": "2",
+    "load_generator_concurrency": "32",
+    "load_generator_log_path": "/var/lib/predictive-autoscaler/loadgen.662eb68e-2d8a-4e11-b9e5-3193cd987e70.jsonl",
+    "load_generator_queue_size": "64",
+    "load_generator_request_timeout": "10s",
+    "max_replicas": "unbounded",
+    "min_replicas": "1",
+    "namespace": "default",
+    "prediction_horizon_samples": "2",
+    "predictor_mode": "adaptive_window",
+    "scale_cooldown": "30s",
+    "scaling_interval": "10s",
+    "target_rps_per_replica": "10",
+    "warmup_seconds": "60",
+    "watts_per_replica_estimate": "5",
+    "window_size": "5",
+    "workload_step_duration_seconds": "5"
+  },
+  "environment": {
+    "architecture": "amd64",
+    "go_version": "go1.21.13",
+    "kubernetes_server_version": "v1.35.1",
+    "os": "linux"
+  },
+  "start_time": "2026-10-18T07:25:14.936918267Z",
+  "end_time": "2026-10-18T07:34:54.467024672Z",
+  "status": "completed",
+  "artifacts": {
+    "load_generator_records": "/var/lib/predictive-autoscaler/loadgen.662eb68e-2d8a-4e11-b9e5-3193cd987e70.jsonl",
+    "records": "/var/lib/predictive-autoscaler/experiment.662eb68e-2d8a-4e11-b9e5-3193cd987e70.jsonl"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "run_id": "cf24c28c-33bb-48eb-8574-2dc37ab6b026",
+  "artifact_integrity": "incomplete",
+  "measurement_completeness_policy": "Retain every raw snapshot; use only window_complete=true snapshots in derived metrics; report expected and observed windows, plus scale-up/scale-down completeness and missing-pod/rate-baseline causes. Require at least 80% of expected measurement snapshots complete for cross-controller comparison.",
+  "snapshot_count": 20,
+  "expected_measurement_snapshot_count": 223,
+  "complete_snapshot_count": 15,
+  "incomplete_snapshot_count": 5,
+  "complete_snapshot_fraction": 0.06726457399103139,
+  "minimum_complete_snapshot_fraction": 0.8,
+  "eligible_for_comparison": false,
+  "snapshots_with_missing_pods": 0,
+  "snapshots_with_rate_invalid_pods": 5,
+  "snapshots_with_unready_replicas": 0,
+  "snapshots_actual_differs_from_controller_target": 16,
+  "scale_up_completeness": {
+    "snapshot_count": 5,
+    "complete_snapshot_count": 0,
+    "incomplete_snapshot_count": 5,
+    "snapshots_with_missing_pods": 0,
+    "snapshots_with_rate_invalid_pods": 5,
+    "missing_pod_scrape_failures": 0,
+    "invalid_rate_baseline_pods": 10,
+    "replica_states": [
+      {
+        "timestamp": "2026-10-17T15:49:10.049913725Z",
+        "desired": 5,
+        "actual": 4,
+        "ready": 4
+      },
+      {
+        "timestamp": "2026-10-17T15:49:50.044617759Z",
+        "desired": 6,
+        "actual": 6,
+        "ready": 6
+      },
+      {
+        "timestamp": "2026-10-17T15:48:30.054640369Z",
+        "desired": 3,
+        "actual": 3,
+        "ready": 3
+      },
+      {
+        "timestamp": "2026-10-17T16:00:05.109609941Z",
+        "desired": 8,
+        "actual": 8,
+        "ready": 8
+      },
+      {
+        "timestamp": "2026-10-17T16:00:45.107418624Z",
+        "desired": 14,
+        "actual": 12,
+        "ready": 12
+      }
+    ]
+  },
+  "scale_down_completeness": {
+    "snapshot_count": 0,
+    "complete_snapshot_count": 0,
+    "incomplete_snapshot_count": 0,
+    "snapshots_with_missing_pods": 0,
+    "snapshots_with_rate_invalid_pods": 0,
+    "missing_pod_scrape_failures": 0,
+    "invalid_rate_baseline_pods": 0,
+    "replica_states": []
+  },
+  "load_generator_steps": 44,
+  "successful_requests": 17535,
+  "failed_requests": 0,
+  "timed_out_requests": 0,
+  "measurement_start_replicas": {
+    "desired": 2,
+    "actual": 2,
+    "ready": 2
+  },
+  "manifest_status": "incomplete",
+  "artifact_errors": [
+    "Load-generator JSONL validation failed: load-generator record count 44 does not match the trace step count in its log"
+  ],
+  "artifact_sha256": {
+    "cf24c28c-33bb-48eb-8574-2dc37ab6b026-manifest.json": "5b1e6f306b2d4cb7cb5b2258fefec898cba64b390b0895f546c442d1084b9859",
+    "cf24c28c-33bb-48eb-8574-2dc37ab6b026-scaler.jsonl": "79e6e035737993b4f749a729dd3893a36cedf07d18bd86ce2fb60fdd7d21d9a6",
+    "cf24c28c-33bb-48eb-8574-2dc37ab6b026-loadgen.jsonl": "d3dc8c6d3944296f4a81d687dc58be59ecb786146f045c74af22a3256d4c2cc2"
+  },
+  "artifacts": [
+    "cf24c28c-33bb-48eb-8574-2dc37ab6b026-manifest.json",
+    "cf24c28c-33bb-48eb-8574-2dc37ab6b026-scaler.jsonl",
+    "cf24c28c-33bb-48eb-8574-2dc37ab6b026-loadgen.jsonl",
+    "cf24c28c-33bb-48eb-8574-2dc37ab6b026-run.json"
+  ],
+  "post_timeout_capture": "cf24c28c-33bb-48eb-8574-2dc37ab6b026-loadgen-post-timeout.jsonl",
+  "post_timeout_loadgen_record_count": 91,
+  "post_timeout_data_may_include_restored_locust_traffic": true
+}

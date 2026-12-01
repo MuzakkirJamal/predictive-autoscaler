@@ -11,3 +11,7 @@
 *.yaml text eol=lf
 *.md text eol=lf
 Dockerfile* text eol=lf
+
+# Preserve experimental evidence byte-for-byte
+experiment-results/** -text -filter -ident -working-tree-encoding
+
