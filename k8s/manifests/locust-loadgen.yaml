@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: locust-tester
+  labels:
+    app: locust-tester
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: locust-tester
+  template:
+    metadata:
+      labels:
+        app: locust-tester
+    spec:
+      containers:
+      - name: locust
+        image: locustio/locust:latest
+        command:
+        - /bin/sh
+        - -c
+        - |
+          # Create locustfile in /tmp which is writable
+          cat > /tmp/locustfile.py << 'EOF'
+          from locust import HttpUser, between, task
+          import random
+
+          class DemoAppUser(HttpUser):
+              wait_time = between(0.01, 0.05)
+
+              @task(3)
+              def load_endpoint(self):
+                  user_id = random.randint(1, 1000)
+                  self.client.get(f"/api/data?user={user_id}&page={random.randint(1,5)}")
+
+              @task(2)
+              def metrics_endpoint(self):
+                  self.client.get("/api/metrics")
+
+              @task(1)
+              def health_check(self):
+                  self.client.get("/health")
+
+              @task(1)
+              def slow_request(self):
+                  if random.random() < 0.05:
+                      import time
+                      time.sleep(random.uniform(0.1, 0.3))
+                  self.client.get("/api/data?slow=true")
+          EOF
+
+          echo "Starting Locust load test..."
+          echo "Target: http://demo-app-service.default.svc.cluster.local:8080"
+
+          # Run locust from /tmp directory
+          cd /tmp
+          locust -f /tmp/locustfile.py \
+            --host=http://demo-app-service.default.svc.cluster.local:8080 \
+            --headless \
+            -u 50 \
+            -r 10 \
+            --run-time 1h \
+            --html=/tmp/locust-report.html \
+            --csv=/tmp/locust-stats
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi

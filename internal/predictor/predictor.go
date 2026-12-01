@@ -311,7 +311,7 @@ func NewFromConfig(
 	case "arima":
 		return NewARIMAPredictor(1, 0, 1)
 
-	case "holt_winters", "hw":
+	case "holt_winters", "holt_linear", "hw":
 		return NewHoltWintersPredictor(
 			0.3,
 			0.1,
@@ -331,7 +331,7 @@ func NewFromConfig(
 	case "exponential_smoothing", "es":
 		return NewExponentialSmoothingPredictor(0.3)
 
-	case "reactive":
+	case "reactive", "hpa":
 		return &ReactivePredictor{}
 
 	default:

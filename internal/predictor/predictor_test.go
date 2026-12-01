@@ -1,6 +1,7 @@
 package predictor_test
 
 import (
+	"math"
 	"testing"
 
 	"github.com/MuzakkirJamal/predictive-autoscaler/internal/predictor"
@@ -44,6 +45,14 @@ func TestHoltWintersPredictor(t *testing.T) {
 	}
 }
 
+func TestAdditiveHoltWintersHandlesZeroSeasonalObservations(t *testing.T) {
+	p := predictor.NewHoltWintersPredictor(0.3, 0.1, 0.1, 2)
+	got := p.PredictNext([]float64{0, 10, 0, 10, 0, 10, 0, 10})
+	if math.IsNaN(got) || math.IsInf(got, 0) || got < 0 {
+		t.Fatalf("seasonal forecast with zero observations = %v, want finite nonnegative value", got)
+	}
+}
+
 func TestAdaptiveWindowPredictor(t *testing.T) {
 	p := predictor.NewAdaptiveWindowPredictor(3, 10, 0.15, 0.8, 0.05)
 	stable := []float64{50, 51, 50, 52, 51, 50, 52, 51, 50, 51}
@@ -54,6 +63,14 @@ func TestAdaptiveWindowPredictor(t *testing.T) {
 
 	if stableWindow <= burstyWindow {
 		t.Errorf("adaptive window: stable (%d) should use larger window than bursty (%d)", stableWindow, burstyWindow)
+	}
+
+	if p.CurrentWindow([]float64{50, 50, 50, 50, 50}) != 10 {
+		t.Errorf("adaptive window: near-zero CV should choose the longest window")
+	}
+
+	if p.CurrentWindow([]float64{10, 100, 20, 200, 30}) != 3 {
+		t.Errorf("adaptive window: high CV should choose the shortest window")
 	}
 
 	got := p.PredictNext(bursty)
@@ -94,6 +111,24 @@ func TestPredictHorizon(t *testing.T) {
 	}
 }
 
+func TestEvaluateHorizonUsesMatchingFutureTarget(t *testing.T) {
+	history := []float64{10, 20, 30, 40, 50, 60, 70}
+	metrics := predictor.EvaluateHorizon(&predictor.ReactivePredictor{}, history, 2, 2)
+	if metrics.HorizonSample != 2 || metrics.SampleCount != 4 {
+		t.Fatalf("backtest metadata = %+v, want horizon 2 and four targets", metrics)
+	}
+	if metrics.MAE != 20 {
+		t.Fatalf("two-step last-value MAE = %v, want 20", metrics.MAE)
+	}
+}
+
+func TestEvaluateHorizonMarksR2UndefinedForConstantTargets(t *testing.T) {
+	metrics := predictor.EvaluateHorizon(&predictor.ReactivePredictor{}, []float64{5, 5, 5, 5, 5, 5}, 2, 1)
+	if metrics.R2Defined {
+		t.Fatalf("R2 should be undefined when targets have zero variance: %+v", metrics)
+	}
+}
+
 func TestVolatility(t *testing.T) {
 	stable := []float64{50, 51, 50, 52, 51}
 	bursty := []float64{10, 100, 20, 200, 30}
@@ -101,6 +136,14 @@ func TestVolatility(t *testing.T) {
 	burstyVol := predictor.Volatility(bursty, 5)
 	if burstyVol <= stableVol {
 		t.Errorf("bursty vol (%.4f) should exceed stable vol (%.4f)", burstyVol, stableVol)
+	}
+
+	lowMean := []float64{0.0, 0.0, 0.0, 0.0, 0.0}
+	if vol := predictor.Volatility(lowMean, 5); vol != 0 {
+		t.Errorf("near-zero mean should yield zero CV, got %.4f", vol)
+	}
+	if vol := predictor.Volatility([]float64{1e12, 1e12 + 1, 1e12 - 1}, 0); vol <= 0 {
+		t.Errorf("stable population variance calculation should retain small relative variation, got %.12g", vol)
 	}
 }
 

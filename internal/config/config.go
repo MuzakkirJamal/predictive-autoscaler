@@ -1,30 +1,46 @@
 package config
 
 import (
+	"math"
 	"os"
 	"strconv"
 	"time"
 )
 
+const (
+	minimumInt32 = -1 << 31
+	maximumInt32 = 1<<31 - 1
+)
+
 // Scaler holds runtime configuration for the scaler service.
 type Scaler struct {
-	CollectionInterval   time.Duration
-	ScalingInterval      time.Duration
-	TargetRPS            float64
-	MinReplicas          int32
-	MaxReplicas          int32
-	PredictorMode        string
-	WindowSize           int
-	PredictionHorizon    int
-	HybridMode           bool
-	HybridFeedbackWeight float64
-	DeploymentName       string
-	Namespace            string
-	HistorySize          int
-	ScaleCooldown        time.Duration
-	CostPerReplicaHour   float64
-	WattsPerReplica      float64
-	ExperimentLogPath    string
+	CollectionInterval          time.Duration
+	ScalingInterval             time.Duration
+	TargetRPS                   float64
+	MinReplicas                 int32
+	MaxReplicas                 int32
+	PredictorMode               string
+	WindowSize                  int
+	PredictionHorizon           int
+	HybridMode                  bool
+	HybridFeedbackWeight        float64
+	DeploymentName              string
+	Namespace                   string
+	HistorySize                 int
+	ScaleCooldown               time.Duration
+	CostPerReplicaHour          float64
+	WattsPerReplica             float64
+	ExperimentLogPath           string
+	ExperimentRunID             string
+	WorkloadTrace               string
+	TraceSeed                   string
+	LoadGeneratorLogPath        string
+	ExperimentWarmupSec         int
+	InitialReplicas             int32
+	WorkloadStepDurationSec     int
+	LoadGeneratorConcurrency    int
+	LoadGeneratorQueueSize      int
+	LoadGeneratorRequestTimeout time.Duration
 }
 
 func LoadScaler() Scaler {
@@ -47,19 +63,9 @@ func LoadScaler() Scaler {
 			10.0,
 		),
 
-		MinReplicas: int32(
-			envInt(
-				"MIN_REPLICAS",
-				1,
-			),
-		),
+		MinReplicas: envInt32("MIN_REPLICAS", 1),
 
-		MaxReplicas: int32(
-			envInt(
-				"MAX_REPLICAS",
-				10,
-			),
-		),
+		MaxReplicas: envInt32("MAX_REPLICAS", 0),
 
 		PredictorMode: envString(
 			"PREDICTOR_MODE",
@@ -73,7 +79,7 @@ func LoadScaler() Scaler {
 
 		PredictionHorizon: envInt(
 			"PREDICTION_HORIZON",
-			1,
+			2,
 		),
 
 		HybridMode: envBool(
@@ -118,8 +124,43 @@ func LoadScaler() Scaler {
 
 		ExperimentLogPath: envString(
 			"EXPERIMENT_LOG_PATH",
-			"/tmp/experiment.jsonl",
+			"/var/lib/predictive-autoscaler/experiment.jsonl",
 		),
+
+		ExperimentRunID: envString(
+			"EXPERIMENT_RUN_ID",
+			"",
+		),
+
+		WorkloadTrace: envString(
+			"WORKLOAD_TRACE",
+			"unspecified",
+		),
+
+		TraceSeed: envString(
+			"TRACE_SEED",
+			"",
+		),
+
+		LoadGeneratorLogPath: envString(
+			"LOADGEN_LOG_PATH",
+			"",
+		),
+
+		ExperimentWarmupSec: envInt(
+			"EXPERIMENT_WARMUP_SECONDS",
+			0,
+		),
+
+		InitialReplicas: envInt32("INITIAL_REPLICAS", 2),
+
+		WorkloadStepDurationSec: envInt("INTERVAL_SEC", 5),
+
+		LoadGeneratorConcurrency: envInt("CONCURRENCY", 32),
+
+		LoadGeneratorQueueSize: envInt("REQUEST_QUEUE_SIZE", 64),
+
+		LoadGeneratorRequestTimeout: envDuration("REQUEST_TIMEOUT", 10*time.Second),
 	}
 
 	return normalize(cfg)
@@ -134,7 +175,7 @@ func normalize(cfg Scaler) Scaler {
 		cfg.ScalingInterval = 10 * time.Second
 	}
 
-	if cfg.TargetRPS <= 0 {
+	if math.IsNaN(cfg.TargetRPS) || math.IsInf(cfg.TargetRPS, 0) || cfg.TargetRPS <= 0 {
 		cfg.TargetRPS = 1.0
 	}
 
@@ -142,7 +183,10 @@ func normalize(cfg Scaler) Scaler {
 		cfg.MinReplicas = 1
 	}
 
-	if cfg.MaxReplicas < cfg.MinReplicas {
+	if cfg.MaxReplicas < 0 {
+		cfg.MaxReplicas = 0
+	}
+	if cfg.MaxReplicas > 0 && cfg.MaxReplicas < cfg.MinReplicas {
 		cfg.MaxReplicas = cfg.MinReplicas
 	}
 
@@ -158,7 +202,28 @@ func normalize(cfg Scaler) Scaler {
 		cfg.HistorySize = cfg.WindowSize
 	}
 
-	if cfg.HybridFeedbackWeight < 0 {
+	if cfg.ExperimentWarmupSec < 0 {
+		cfg.ExperimentWarmupSec = 0
+	}
+	if cfg.InitialReplicas < 1 {
+		cfg.InitialReplicas = cfg.MinReplicas
+	}
+	if cfg.WorkloadStepDurationSec < 1 {
+		cfg.WorkloadStepDurationSec = 5
+	}
+	if cfg.LoadGeneratorConcurrency < 1 {
+		cfg.LoadGeneratorConcurrency = 32
+	}
+	if cfg.LoadGeneratorQueueSize < 1 {
+		cfg.LoadGeneratorQueueSize = cfg.LoadGeneratorConcurrency * 2
+	}
+	if cfg.LoadGeneratorRequestTimeout <= 0 {
+		cfg.LoadGeneratorRequestTimeout = 10 * time.Second
+	}
+
+	if math.IsNaN(cfg.HybridFeedbackWeight) || math.IsInf(cfg.HybridFeedbackWeight, 0) {
+		cfg.HybridFeedbackWeight = 0.3
+	} else if cfg.HybridFeedbackWeight < 0 {
 		cfg.HybridFeedbackWeight = 0
 	}
 
@@ -170,11 +235,11 @@ func normalize(cfg Scaler) Scaler {
 		cfg.ScaleCooldown = 0
 	}
 
-	if cfg.CostPerReplicaHour < 0 {
+	if math.IsNaN(cfg.CostPerReplicaHour) || math.IsInf(cfg.CostPerReplicaHour, 0) || cfg.CostPerReplicaHour < 0 {
 		cfg.CostPerReplicaHour = 0
 	}
 
-	if cfg.WattsPerReplica < 0 {
+	if math.IsNaN(cfg.WattsPerReplica) || math.IsInf(cfg.WattsPerReplica, 0) || cfg.WattsPerReplica < 0 {
 		cfg.WattsPerReplica = 0
 	}
 
@@ -205,12 +270,28 @@ func envInt(
 	return defaultVal
 }
 
+func envInt32(key string, defaultVal int32) int32 {
+	if value := os.Getenv(key); value != "" {
+		parsed, err := strconv.ParseInt(value, 10, 64)
+		if err == nil {
+			if parsed > int64(maximumInt32) {
+				return maximumInt32
+			}
+			if parsed < int64(minimumInt32) {
+				return minimumInt32
+			}
+			return int32(parsed)
+		}
+	}
+	return defaultVal
+}
+
 func envFloat(
 	key string,
 	defaultVal float64,
 ) float64 {
 	if v := os.Getenv(key); v != "" {
-		if f, err := strconv.ParseFloat(v, 64); err == nil {
+		if f, err := strconv.ParseFloat(v, 64); err == nil && !math.IsNaN(f) && !math.IsInf(f, 0) {
 			return f
 		}
 	}

@@ -1,0 +1,9 @@
+.git
+.gitignore
+.copilot
+.vscode
+**/node_modules
+**/experiment-results
+experiment-results
+web/dashboard/build
+**/*.log

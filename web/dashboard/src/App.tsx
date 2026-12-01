@@ -15,6 +15,9 @@ type ControllerRow = {
   mae: number;
   rmse: number;
   r2: number;
+  r2_defined: boolean;
+  sample_count: number;
+  horizon_samples: number;
   active: boolean;
 };
 
@@ -101,9 +104,9 @@ type ExperimentRun = {
 };
 
 const CONTROLLER_OPTIONS = [
-  'HPA (Reactive)',
+  'Custom Reactive Baseline (last value)',
   'ARIMA',
-  'Holt-Winters',
+  'Holt Linear (non-seasonal)',
   'Adaptive Window',
   'Adaptive Hybrid Controller',
 ];
@@ -220,7 +223,7 @@ const App: React.FC = () => {
   };
 
   const exportCSV = () => {
-    const header = 'Method,P99 Avg (ms),P99 Max (ms),Energy (kWh),Cost ($),Oscillations,Recovery (s),Scale Events,Duration (s),Samples,Started,Ended\n';
+    const header = 'Method,Mean per-pod rolling P99 avg (ms),Mean per-pod rolling P99 max (ms),Energy estimate (kWh),Cost estimate ($),Oscillations,Recovery (s),Scale Events,Duration (s),Samples,Started,Ended\n';
     const rows = savedRuns.map(r =>
       `${r.method},${r.p99Avg.toFixed(2)},${r.p99Max.toFixed(2)},${r.energyKwh.toFixed(4)},${r.costUsd.toFixed(4)},${r.oscillations},${r.recoveryTimeSec.toFixed(1)},${r.scaleEvents},${r.durationSec.toFixed(0)},${r.samples},${r.startedAt},${r.endedAt}`
     ).join('\n');
@@ -289,7 +292,7 @@ const App: React.FC = () => {
             <Badge label="Current RPS" value={status.current_rps.toFixed(1)} />
             <Badge label="Predicted RPS" value={status.predicted_rps.toFixed(1)} />
             <Badge label="Replicas" value={String(status.replicas)} />
-            <Badge label="P99 Latency" value={`${(status.latency_p99 || 0).toFixed(1)} ms`} />
+            <Badge label="Mean per-pod rolling P99" value={`${(status.latency_p99 || 0).toFixed(1)} ms`} />
             <Badge label="Throughput" value={`${(status.throughput || 0).toFixed(1)} req/s`} />
             <Badge label="Success Rate" value={`${(status.success_rate || 0).toFixed(1)}%`} />
           </div>
@@ -329,10 +332,10 @@ const App: React.FC = () => {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
             <thead>
               <tr style={{ textAlign: 'left', borderBottom: '2px solid #cbd5e1', background: '#f1f5f9' }}>
-                <th style={thStyle}>P99 Avg (ms)</th>
-                <th style={thStyle}>P99 Max (ms)</th>
-                <th style={thStyle}>Energy (kWh)</th>
-                <th style={thStyle}>Cost ($)</th>
+                <th style={thStyle}>Mean per-pod rolling P99 avg (ms)</th>
+                <th style={thStyle}>Mean per-pod rolling P99 max (ms)</th>
+                <th style={thStyle}>Energy estimate (kWh)</th>
+                <th style={thStyle}>Cost estimate (USD)</th>
                 <th style={thStyle}>Oscillations</th>
                 <th style={thStyle}>Recovery (s)</th>
                 <th style={thStyle}>Scale Events</th>
@@ -355,18 +358,22 @@ const App: React.FC = () => {
         )}
       </div>
 
-      {/* Controller comparison (live forecast accuracy) */}
+      {/* Live forecast accuracy only; this does not compare scaling outcomes. */}
       {status?.controller_comparison && (
         <div style={{ marginBottom: '20px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px' }}>
-          <h2 style={{ margin: '0 0 12px 0', fontSize: '18px' }}>Controller Forecast Comparison (Live)</h2>
+          <h2 style={{ margin: '0 0 8px 0', fontSize: '18px' }}>Forecast Model Accuracy (Live Backtest)</h2>
+          <p style={{ margin: '0 0 12px 0', color: '#64748b', fontSize: '13px' }}>
+            This compares request-rate forecasts, not end-to-end controller performance. Adaptive Hybrid uses the same Adaptive Window forecast; its feedback weight affects scaling decisions only.
+          </p>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
             <thead>
               <tr style={{ textAlign: 'left', borderBottom: '2px solid #cbd5e1', background: '#f1f5f9' }}>
-                <th style={thStyle}>Controller</th>
+                <th style={thStyle}>Forecast model</th>
                 <th style={thStyle}>Predicted RPS</th>
                 <th style={thStyle}>MAE</th>
                 <th style={thStyle}>RMSE</th>
                 <th style={thStyle}>R²</th>
+                <th style={thStyle}>Horizon / n</th>
                 <th style={thStyle}>Status</th>
               </tr>
             </thead>
@@ -377,7 +384,14 @@ const App: React.FC = () => {
                   <td style={tdStyle}>{row.predicted_rps.toFixed(1)}</td>
                   <td style={tdStyle}>{row.mae.toFixed(2)}</td>
                   <td style={tdStyle}>{row.rmse.toFixed(2)}</td>
-                  <td style={tdStyle}>{row.r2.toFixed(4)}</td>
+                  <td style={tdStyle}>
+                    {row.r2_defined
+                      ? row.r2.toFixed(4)
+                      : row.sample_count === 0
+                        ? 'N/A (insufficient samples)'
+                        : 'N/A (zero target variance)'}
+                  </td>
+                  <td style={tdStyle}>{row.horizon_samples} / {row.sample_count}</td>
                   <td style={tdStyle}>{row.active ? '● Active' : ''}</td>
                 </tr>
               ))}
@@ -394,8 +408,8 @@ const App: React.FC = () => {
             <thead>
               <tr style={{ textAlign: 'left', borderBottom: '2px solid #cbd5e1', background: '#f1f5f9' }}>
                 <th style={thStyle}>Controller</th>
-                <th style={thStyle}>P99 Avg</th>
-                <th style={thStyle}>P99 Max</th>
+                <th style={thStyle}>Per-pod P99 avg</th>
+                <th style={thStyle}>Per-pod P99 max</th>
                 <th style={thStyle}>Energy</th>
                 <th style={thStyle}>Cost</th>
                 <th style={thStyle}>Oscillations</th>
@@ -439,7 +453,7 @@ const App: React.FC = () => {
           </ResponsiveContainer>
         </ChartPanel>
 
-        <ChartPanel title="P99 Latency (ms)">
+        <ChartPanel title="Mean per-pod rolling P99 (ms)">
           <ResponsiveContainer width="100%" height={280}>
             <LineChart data={data}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -447,14 +461,14 @@ const App: React.FC = () => {
               <YAxis tick={{ fontSize: 11 }} />
               <Tooltip />
               <Legend />
-              <Line type="monotone" dataKey="p99" stroke="#f59e0b" name="P99 Latency" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="p99" stroke="#f59e0b" name="Mean per-pod rolling P99" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </ChartPanel>
       </div>
 
       {comparisonChartData.length > 0 && (
-        <ChartPanel title="Recorded Runs — P99 Latency Comparison">
+        <ChartPanel title="Recorded Runs — Mean per-pod rolling P99 comparison">
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={comparisonChartData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -462,7 +476,7 @@ const App: React.FC = () => {
               <YAxis tick={{ fontSize: 11 }} />
               <Tooltip />
               <Legend />
-              <Bar dataKey="p99" fill="#6366f1" name="P99 Avg (ms)" />
+              <Bar dataKey="p99" fill="#6366f1" name="Mean per-pod rolling P99 avg (ms)" />
               <Bar dataKey="oscillations" fill="#ef4444" name="Oscillations" />
             </BarChart>
           </ResponsiveContainer>

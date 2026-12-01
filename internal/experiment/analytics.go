@@ -21,34 +21,51 @@ func ComputeMetrics(
 	if len(snapshots) == 0 {
 		return models.ExperimentMetrics{}
 	}
-
 	if wattsPerReplica <= 0 {
 		wattsPerReplica = defaultWattsPerReplica
 	}
-
 	if costPerHour < 0 {
 		costPerHour = 0
+	}
+	completeSnapshots := make([]models.ExperimentSnapshot, 0, len(snapshots))
+	for _, snapshot := range snapshots {
+		if snapshot.WindowComplete {
+			completeSnapshots = append(completeSnapshots, snapshot)
+		}
+	}
+	if len(completeSnapshots) == 0 {
+		return models.ExperimentMetrics{
+			SampleCount:           0,
+			IncompleteSampleCount: len(snapshots),
+			ScaleOscillations:     countOscillations(events),
+			ScaleEvents:           len(events),
+			ReplicaHours:          replicaHours,
+			EnergyMethod:          "replica_hours_x_configured_watts_per_replica",
+			EstimatedCostUSD:      replicaHours * costPerHour,
+			CostMethod:            "replica_hours_x_configured_cost_per_replica_hour",
+			EnergyKWh:             replicaHours * wattsPerReplica / 1000,
+		}
 	}
 
 	var p99Sum float64
 	var p99Max float64
 	var p99Current float64
 
-	for i, s := range snapshots {
+	for i, s := range completeSnapshots {
 		p99Sum += s.LatencyP99
 
 		if s.LatencyP99 > p99Max {
 			p99Max = s.LatencyP99
 		}
 
-		if i == len(snapshots)-1 {
+		if i == len(completeSnapshots)-1 {
 			p99Current = s.LatencyP99
 		}
 	}
 
-	duration := snapshots[len(snapshots)-1].
+	duration := completeSnapshots[len(completeSnapshots)-1].
 		Timestamp.
-		Sub(snapshots[0].Timestamp).
+		Sub(completeSnapshots[0].Timestamp).
 		Seconds()
 
 	if duration < 0 {
@@ -59,19 +76,24 @@ func ComputeMetrics(
 		replicaHours *
 			wattsPerReplica /
 			1000.0
+	recoveryTime, recoveryCount := computeRecoveryTime(completeSnapshots, events)
 
 	return models.ExperimentMetrics{
-		P99LatencyAvg:     p99Sum / float64(len(snapshots)),
-		P99LatencyMax:     p99Max,
-		P99LatencyCurrent: p99Current,
-		EnergyKWh:         energyKWh,
-		EstimatedCostUSD:  replicaHours * costPerHour,
-		ScaleOscillations: countOscillations(events),
-		RecoveryTimeSec:   computeRecoveryTime(snapshots, events),
-		ScaleEvents:       len(events),
-		DurationSec:       duration,
-		SampleCount:       len(snapshots),
-		ReplicaHours:      replicaHours,
+		P99LatencyAvg:            p99Sum / float64(len(completeSnapshots)),
+		P99LatencyMax:            p99Max,
+		P99LatencyCurrent:        p99Current,
+		EnergyKWh:                energyKWh,
+		EnergyMethod:             "replica_hours_x_configured_watts_per_replica",
+		EstimatedCostUSD:         replicaHours * costPerHour,
+		CostMethod:               "replica_hours_x_configured_cost_per_replica_hour",
+		ScaleOscillations:        countOscillations(events),
+		RecoveryTimeSec:          recoveryTime,
+		ScaleEvents:              len(events),
+		DurationSec:              duration,
+		SampleCount:              len(completeSnapshots),
+		IncompleteSampleCount:    len(snapshots) - len(completeSnapshots),
+		ReplicaHours:             replicaHours,
+		RecoveryMeasurementCount: recoveryCount,
 	}
 }
 
@@ -115,10 +137,10 @@ func countOscillations(
 func computeRecoveryTime(
 	snapshots []models.ExperimentSnapshot,
 	events []models.ScaleEvent,
-) float64 {
+) (float64, int) {
 	if len(snapshots) < 4 ||
 		len(events) == 0 {
-		return 0
+		return 0, 0
 	}
 
 	var totalRecovery float64
@@ -185,7 +207,7 @@ func computeRecoveryTime(
 
 		spikeTime := time.Time{}
 
-		for i := startIndex; i < len(snapshots); i++ {
+		for i := startIndex; i < len(snapshots)-1; i++ {
 			snapshot := snapshots[i]
 
 			if snapshot.LatencyP99 >= spikeThreshold {
@@ -196,7 +218,8 @@ func computeRecoveryTime(
 			}
 
 			if !spikeTime.IsZero() &&
-				snapshot.LatencyP99 <= recoveryThreshold {
+				snapshot.LatencyP99 <= recoveryThreshold &&
+				snapshots[i+1].LatencyP99 <= recoveryThreshold {
 
 				recovery :=
 					snapshot.Timestamp.
@@ -214,11 +237,10 @@ func computeRecoveryTime(
 	}
 
 	if recoveryCount == 0 {
-		return 0
+		return 0, 0
 	}
 
-	return totalRecovery /
-		float64(recoveryCount)
+	return totalRecovery / float64(recoveryCount), recoveryCount
 }
 
 // NoveltyStatement returns the research novelty definition
@@ -246,9 +268,9 @@ func NoveltyStatement() models.NoveltyInfo {
 		},
 
 		Controllers: []string{
-			"Reactive Baseline",
+			"Custom Reactive Baseline",
 			"ARIMA",
-			"Holt-Winters",
+			"Holt Linear (non-seasonal)",
 			"Adaptive Window",
 			"Adaptive Hybrid Controller",
 		},
@@ -267,13 +289,13 @@ func ControllerDisplayName(
 
 	switch predictorMode {
 	case "reactive", "hpa":
-		return "Reactive Baseline"
+		return "Custom Reactive Baseline"
 
 	case "arima":
 		return "ARIMA"
 
-	case "holt_winters", "hw":
-		return "Holt-Winters"
+	case "holt_winters", "holt_linear", "hw":
+		return "Holt Linear (non-seasonal)"
 
 	case "adaptive_window", "adaptive":
 		return "Adaptive Window"

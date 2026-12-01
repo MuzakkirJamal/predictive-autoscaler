@@ -11,6 +11,9 @@ spec:
       - name: trace-workload
         image: trace-workload:latest
         imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - name: experiment-data
+          mountPath: /var/lib/predictive-autoscaler
         env:
         - name: TRACE_TYPE
           value: "google"
@@ -18,3 +21,13 @@ spec:
           value: "http://demo-app-service.default.svc.cluster.local:8080/"
         - name: INTERVAL_SEC
           value: "5"
+        - name: CONCURRENCY
+          value: "32"
+        - name: REQUEST_TIMEOUT
+          value: "10s"
+        - name: LOADGEN_LOG_PATH
+          value: "/var/lib/predictive-autoscaler/loadgen.jsonl"
+      volumes:
+      - name: experiment-data
+        persistentVolumeClaim:
+          claimName: predictive-autoscaler-experiment-data

@@ -17,19 +17,29 @@ spec:
       - name: scaler
         image: scaler:latest
         imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
+        volumeMounts:
+        - name: experiment-data
+          mountPath: /var/lib/predictive-autoscaler
         env:
         - name: PREDICTOR_MODE
           value: "adaptive_window"
         - name: WINDOW_SIZE
           value: "5"
         - name: PREDICTION_HORIZON
-          value: "1"
+          value: "2"
         - name: TARGET_RPS_PER_REPLICA
           value: "10"
         - name: MIN_REPLICAS
           value: "1"
         - name: MAX_REPLICAS
-          value: "10"
+          value: "0"
         - name: COLLECTION_INTERVAL
           value: "5s"
         - name: SCALING_INTERVAL
@@ -45,8 +55,28 @@ spec:
         - name: HYBRID_MODE
           value: "false"
         - name: EXPERIMENT_LOG_PATH
-          value: "/tmp/experiment.jsonl"
+          value: "/var/lib/predictive-autoscaler/experiment.jsonl"
+        - name: WORKLOAD_TRACE
+          value: "unspecified"
+        - name: LOADGEN_LOG_PATH
+          value: "/var/lib/predictive-autoscaler/loadgen.jsonl"
+        - name: INITIAL_REPLICAS
+          value: "2"
+        - name: EXPERIMENT_WARMUP_SECONDS
+          value: "60"
+        - name: INTERVAL_SEC
+          value: "5"
+        - name: CONCURRENCY
+          value: "32"
+        - name: REQUEST_QUEUE_SIZE
+          value: "64"
+        - name: REQUEST_TIMEOUT
+          value: "10s"
         - name: DEPLOYMENT_NAME
           value: "demo-app"
         - name: NAMESPACE
           value: "default"
+      volumes:
+      - name: experiment-data
+        persistentVolumeClaim:
+          claimName: predictive-autoscaler-experiment-data

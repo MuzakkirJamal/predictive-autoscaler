@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"math"
 	"math/rand"
 	"net/http"
 	"os"
@@ -47,9 +48,11 @@ var (
 	metrics   = &Metrics{}
 	startTime = time.Now()
 
-	latencyMu      sync.Mutex
-	latencySamples []uint64
-	maxLatencyBuf  = 1000
+	latencyMu       sync.Mutex
+	latencySamples  []uint64
+	maxLatencyBuf   = 1000
+	avgLatencyMu    sync.Mutex
+	avgLatencyCount uint64
 )
 
 func main() {
@@ -173,13 +176,11 @@ func calculateRPS() {
 }
 
 func updateAvgResponseTime(newTime uint64) {
+	avgLatencyMu.Lock()
+	defer avgLatencyMu.Unlock()
+	avgLatencyCount++
 	current := atomic.LoadUint64(&metrics.AvgResponseTime)
-	total := atomic.LoadUint64(&metrics.TotalRequests)
-	if total == 0 {
-		atomic.StoreUint64(&metrics.AvgResponseTime, newTime)
-		return
-	}
-	newAvg := (current*(total-1) + newTime) / total
+	newAvg := uint64(float64(current) + (float64(newTime)-float64(current))/float64(avgLatencyCount))
 	atomic.StoreUint64(&metrics.AvgResponseTime, newAvg)
 }
 
@@ -202,11 +203,22 @@ func percentileLatencies() (p95, p99 uint64) {
 		return 0, 0
 	}
 	sort.Slice(samples, func(i, j int) bool { return samples[i] < samples[j] })
-	p95 = samples[int(float64(len(samples))*0.95)]
-	p99Idx := int(float64(len(samples)) * 0.99)
-	if p99Idx >= len(samples) {
-		p99Idx = len(samples) - 1
-	}
+	p95 = samples[nearestRankIndex(len(samples), 0.95)]
+	p99Idx := nearestRankIndex(len(samples), 0.99)
 	p99 = samples[p99Idx]
 	return p95, p99
+}
+
+func nearestRankIndex(sampleCount int, percentile float64) int {
+	if sampleCount <= 0 {
+		return 0
+	}
+	index := int(math.Ceil(float64(sampleCount)*percentile)) - 1
+	if index < 0 {
+		return 0
+	}
+	if index >= sampleCount {
+		return sampleCount - 1
+	}
+	return index
 }

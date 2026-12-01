@@ -22,6 +22,14 @@ spec:
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /api/metrics
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 1
+          timeoutSeconds: 1
+          failureThreshold: 1
         resources:
           requests:
             memory: "64Mi"

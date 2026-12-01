@@ -2,45 +2,49 @@ package predictor
 
 import "github.com/MuzakkirJamal/predictive-autoscaler/pkg/models"
 
-// ControllerPredictors returns the five paper comparison controllers.
-func ControllerPredictors(window int) map[string]Predictor {
+// ControllerPredictors returns the forecast models used by the comparison.
+func ControllerPredictors() map[string]Predictor {
 	return map[string]Predictor{
-		"hpa":             &ReactivePredictor{},
+		"reactive":        &ReactivePredictor{},
 		"arima":           NewARIMAPredictor(1, 0, 1),
-		"holt_winters":    NewHoltWintersPredictor(0.3, 0.1, 0.1, 0),
+		"holt_linear":     NewHoltWintersPredictor(0.3, 0.1, 0.1, 0),
 		"adaptive_window": NewAdaptiveWindowPredictor(3, 10, 0.15, 0.8, 0.05),
 	}
 }
 
-// CompareControllers evaluates all paper controllers on current history.
-func CompareControllers(history []float64, minTrain int, activeKey string) []models.ControllerComparisonRow {
-	predictors := ControllerPredictors(5)
+// CompareControllers compares forecast models at the runtime horizon. The
+// hybrid row shares the Adaptive Window forecaster; it is not a scaling-outcome test.
+func CompareControllers(history []float64, minTrain, horizon int, activeKey string) []models.ControllerComparisonRow {
+	predictors := ControllerPredictors()
 	// Adaptive hybrid uses adaptive window forecasting with hybrid scaling.
 	predictors["adaptive_hybrid"] = NewAdaptiveWindowPredictor(3, 10, 0.15, 0.8, 0.05)
 
 	labels := map[string]string{
-		"hpa":             "HPA (Reactive)",
+		"reactive":        "Custom Reactive Baseline (last value)",
 		"arima":           "ARIMA",
-		"holt_winters":    "Holt-Winters",
+		"holt_linear":     "Holt Linear (non-seasonal)",
 		"adaptive_window": "Adaptive Window",
-		"adaptive_hybrid": "Adaptive Hybrid Controller",
+		"adaptive_hybrid": "Adaptive Hybrid (shared Adaptive Window forecast)",
 	}
 
-	order := []string{"hpa", "arima", "holt_winters", "adaptive_window", "adaptive_hybrid"}
+	order := []string{"reactive", "arima", "holt_linear", "adaptive_window", "adaptive_hybrid"}
 	rows := make([]models.ControllerComparisonRow, 0, len(order))
 
 	for _, key := range order {
 		p := predictors[key]
-		metrics := Evaluate(p, history, minTrain)
-		predicted := p.PredictNext(history)
+		metrics := EvaluateHorizon(p, history, minTrain, horizon)
+		predicted := PredictHorizon(p, history, horizon)
 		rows = append(rows, models.ControllerComparisonRow{
-			Method:       labels[key],
-			Key:          key,
-			PredictedRPS: predicted,
-			MAE:          metrics.MAE,
-			RMSE:         metrics.RMSE,
-			R2:           metrics.R2,
-			Active:       key == activeKey,
+			Method:         labels[key],
+			Key:            key,
+			PredictedRPS:   predicted,
+			MAE:            metrics.MAE,
+			RMSE:           metrics.RMSE,
+			R2:             metrics.R2,
+			R2Defined:      metrics.R2Defined,
+			SampleCount:    metrics.SampleCount,
+			HorizonSamples: metrics.HorizonSample,
+			Active:         key == activeKey,
 		})
 	}
 	return rows
@@ -53,11 +57,11 @@ func ActiveControllerKey(predictorMode string, hybridMode bool) string {
 	}
 	switch predictorMode {
 	case "reactive", "hpa":
-		return "hpa"
+		return "reactive"
 	case "arima":
 		return "arima"
 	case "holt_winters", "hw":
-		return "holt_winters"
+		return "holt_linear"
 	case "adaptive_window", "adaptive":
 		return "adaptive_window"
 	default:

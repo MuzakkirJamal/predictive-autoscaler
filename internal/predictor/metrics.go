@@ -4,24 +4,37 @@ import "math"
 
 // ForecastMetrics holds backtesting accuracy statistics.
 type ForecastMetrics struct {
-	MAE  float64 `json:"mae"`
-	RMSE float64 `json:"rmse"`
-	R2   float64 `json:"r2"`
+	MAE           float64 `json:"mae"`
+	RMSE          float64 `json:"rmse"`
+	R2            float64 `json:"r2"`
+	R2Defined     bool    `json:"r2_defined"`
+	SampleCount   int     `json:"sample_count"`
+	HorizonSample int     `json:"horizon_samples"`
 }
 
 // Evaluate performs one-step-ahead backtesting on history using the given predictor.
 func Evaluate(p Predictor, history []float64, minTrain int) ForecastMetrics {
-	if len(history) < minTrain+1 {
-		return ForecastMetrics{}
+	return EvaluateHorizon(p, history, minTrain, 1)
+}
+
+// EvaluateHorizon evaluates predictions at the requested future horizon using
+// only observations available before each target point.
+func EvaluateHorizon(p Predictor, history []float64, minTrain, horizon int) ForecastMetrics {
+	if horizon < 1 {
+		horizon = 1
+	}
+	result := ForecastMetrics{HorizonSample: horizon}
+	if minTrain < 1 || len(history) < minTrain+horizon {
+		return result
 	}
 	var sumAbs, sumSq float64
 	predictions := make([]float64, 0, len(history)-minTrain)
 	actuals := make([]float64, 0, len(history)-minTrain)
 
-	for i := minTrain; i < len(history); i++ {
+	for i := minTrain; i+horizon <= len(history); i++ {
 		train := history[:i]
-		pred := p.PredictNext(train)
-		actual := history[i]
+		pred := PredictHorizon(p, train, horizon)
+		actual := history[i+horizon-1]
 		predictions = append(predictions, pred)
 		actuals = append(actuals, actual)
 		sumAbs += math.Abs(actual - pred)
@@ -44,19 +57,31 @@ func Evaluate(p Predictor, history []float64, minTrain int) ForecastMetrics {
 		ssTot += (actuals[i] - meanActual) * (actuals[i] - meanActual)
 	}
 	r2 := 0.0
-	if ssTot > 0 {
+	r2Defined := ssTot > 0
+	if r2Defined {
 		r2 = 1 - ssRes/ssTot
 	}
 
-	return ForecastMetrics{MAE: mae, RMSE: rmse, R2: r2}
+	return ForecastMetrics{
+		MAE:           mae,
+		RMSE:          rmse,
+		R2:            r2,
+		R2Defined:     r2Defined,
+		SampleCount:   len(actuals),
+		HorizonSample: horizon,
+	}
 }
 
 // CompareAll evaluates every registered predictor on the same history.
 func CompareAll(history []float64, minTrain int) map[string]ForecastMetrics {
+	return CompareAllHorizon(history, minTrain, 1)
+}
+
+func CompareAllHorizon(history []float64, minTrain, horizon int) map[string]ForecastMetrics {
 	predictors := AllPredictors()
 	results := make(map[string]ForecastMetrics, len(predictors))
 	for _, p := range predictors {
-		results[p.Name()] = Evaluate(p, history, minTrain)
+		results[p.Name()] = EvaluateHorizon(p, history, minTrain, horizon)
 	}
 	return results
 }

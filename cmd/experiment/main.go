@@ -1,10 +1,14 @@
 package main
 
 import (
+	"encoding/json"
+	"flag"
 	"fmt"
+	"log"
 	"os"
 	"strings"
 
+	"github.com/MuzakkirJamal/predictive-autoscaler/internal/experiment"
 	"github.com/MuzakkirJamal/predictive-autoscaler/internal/predictor"
 	"github.com/MuzakkirJamal/predictive-autoscaler/internal/workload"
 )
@@ -16,6 +20,10 @@ func main() {
 	}
 
 	switch mode {
+	case "import-measurements":
+		if err := runMeasurementImport(os.Args[2:]); err != nil {
+			log.Fatal(err)
+		}
 	case "baselines":
 		runBaselineComparison()
 	case "ablation":
@@ -30,6 +38,47 @@ func main() {
 		runHorizonStudy()
 		runTraceComparison()
 	}
+}
+
+func runMeasurementImport(args []string) error {
+	flags := flag.NewFlagSet("import-measurements", flag.ContinueOnError)
+	recordsPath := flags.String("records", "", "path to the existing run JSONL file")
+	runID := flags.String("run-id", "", "run ID embedded in the existing JSONL file")
+	powerCSV := flags.String("power-csv", "", "CSV of timestamp_utc,power_w[,source] readings")
+	billingCSV := flags.String("billing-csv", "", "CSV of provider billing line items")
+	electricityRate := flags.Float64("electricity-rate", -1, "local electricity cost per kWh")
+	electricityCurrency := flags.String("electricity-currency", "", "currency for the local electricity rate")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if *recordsPath == "" || *runID == "" || (*powerCSV == "" && *billingCSV == "") {
+		return fmt.Errorf("records, run-id, and at least one of power-csv or billing-csv are required")
+	}
+	var readings []experiment.PowerReading
+	var items []experiment.BillingLineItem
+	var err error
+	if *powerCSV != "" {
+		readings, err = experiment.ReadPowerCSV(*powerCSV)
+		if err != nil {
+			return err
+		}
+	}
+	if *billingCSV != "" {
+		items, err = experiment.ReadBillingCSV(*billingCSV)
+		if err != nil {
+			return err
+		}
+	}
+	summary, err := experiment.SummarizeMeasurements(readings, items, *electricityRate, *electricityCurrency)
+	if err != nil {
+		return err
+	}
+	if err := experiment.AppendMeasurementRecords(*recordsPath, *runID, readings, items, summary); err != nil {
+		return err
+	}
+	encoder := json.NewEncoder(os.Stdout)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(summary)
 }
 
 func runBaselineComparison() {

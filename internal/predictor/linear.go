@@ -45,5 +45,5 @@ func (p *LinearRegressionPredictor) PredictNext(history []float64) float64 {
 	}
 	slope := (float64(n)*sumXY - sumX*sumY) / denom
 	intercept := (sumY - slope*sumX) / float64(n)
-	return intercept + slope*float64(n)
+	return ClampForecast(intercept + slope*float64(n))
 }
