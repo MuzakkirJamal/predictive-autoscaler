@@ -34,3 +34,12 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Unpublished research manuscripts
+/AHPRA_final_submission/
+/AHPRA (1).pdf
+/Predictive_Hybrid_Autoscaling_for_Containerized_Applications.pdf
+
+# Duplicate experimental archive
+/experiment-results.zip
+
